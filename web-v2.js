@@ -10,6 +10,14 @@
   /* barvy a tvary bereme z design tokenů (:root níže) – jediné místo pro změnu vzhledu */
   var G = 'var(--rs-g)', L = 'var(--rs-l)', LINE = 'var(--rs-line)';
   var CSS = '' +
+    /* 29. 11. 2026 (Michael schválil 29. 11.; návrh z 25. 11.): vzdušnější výpis – větší mezery mezi kartami jen od 768 px
+       (na mobilu by delší stránka odrazovala od rolování – Kvasnička), Porovnat jako nenápadný odkaz, bez štítků AKCE a TIP
+       (slevu říká pilulka −%); ikony rozcestníku potřeb bez podkladu (méně rámečků). */
+    '@media(min-width:768px){html:root body .products-block .product{padding:15px!important}}' +
+    'html:root body #products .rs-cmp-t{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:10px!important;font-weight:600!important;color:#6b7468!important;font-size:13px!important}' +
+    'html:root body #products .flags .flag-action,html:root body #products .flags .flag-tip{display:none!important}' +
+    'html:root body #products .p .image{margin-bottom:6px!important}' +
+    'html:root body .rsn .rsn__c svg{background:none!important;padding:0!important;width:30px!important;height:30px!important;flex:0 0 30px!important;stroke-width:1.5!important;border-radius:0!important}' +
     /* 11. 11. (Michael): šipka hledání se při najetí posouvala (obecný hover tlačítek přebil transform) */
     'html:root body #header#header#header#header .rs-hs .btn-arrow-right.btn-arrow-right.btn-arrow-right,html:root body #header#header#header#header .rs-hs .btn-arrow-right.btn-arrow-right.btn-arrow-right:hover,html:root body #header#header#header#header .rs-hs .btn-arrow-right.btn-arrow-right.btn-arrow-right:focus,html:root body #header#header#header#header .rs-hs .btn-arrow-right.btn-arrow-right.btn-arrow-right:active{--rs-btn-lift:translateY(-50%)!important;transform:translateY(-50%)!important;top:50%!important}' +
     /* „Zobrazit všechny podobné / související produkty“ – místo svítivě zeleného tlačítka šablony obrysové tlačítko webu */
