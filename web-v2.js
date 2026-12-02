@@ -512,7 +512,7 @@
     /* plovoucí bublina Do košíku (stickyBuy): jen mobil, vzdušná pilulka s odsazením od okrajů (Michael: ne celá lišta);
        objeví se, když nákupní tlačítko není na obrazovce; vpravo místo pro chat, telefon a hláška se posunou nad ni */
     /* 25. 11. 2026 (Michael + Blakar): připravované modely 2027 – na webu bez ceny (cena v Shoptetu je jen zástupná). Seznam kódů i v UPC_CODES. */
-    'body:has(#product-detail-form meta[itemprop="productID"][content="2548"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2551"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2554"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2557"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2560"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2563"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.p-to-cart-block .delivery-time,tr.sold-out){display:none!important}' +
+    'body:has(#product-detail-form meta[itemprop="productID"][content="2548"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2551"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2554"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2557"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2560"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2563"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out){display:none!important}' +
     '.p[data-micro-product-id="2548"] .prices,.p[data-micro-product-id="2551"] .prices,.p[data-micro-product-id="2554"] .prices,.p[data-micro-product-id="2557"] .prices,.p[data-micro-product-id="2560"] .prices,.p[data-micro-product-id="2563"] .prices{visibility:hidden!important;height:0!important;overflow:hidden!important}' +
     '.rs-upc{margin:10px 0 6px;padding:12px 14px;border-radius:12px;background:#f1f7ea;color:#1b3f20;font-size:15px;line-height:1.45}.rs-upc a{color:#3d7a1f;font-weight:600}.rs-upc-t{display:block;font-weight:600;color:#1b3f20;font-size:14px;margin:4px 0}' +
     '.rs-sb{display:none}' +
@@ -631,6 +631,7 @@
     '.rs-foot__pay{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding:20px 0 6px;font-size:14px;color:#c9d8c2}' +
     '.rs-foot__pay b{color:#fff;margin-right:4px}' +
     '.rs-foot__logos{display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:7px 18px}.rs-foot__logos img{height:22px;width:auto;display:block}.rs-foot__logos img.mc{height:26px}.rs-foot__logos img.ap,.rs-foot__logos img.gp{height:24px}' +
+    '.rs-foot__pay .rs-cw--foot{flex-basis:100%;margin:0!important;color:#fff!important}' +
     '.rs-foot__pay span.t{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px}' +
     '#footer .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:14px 24px!important;color:#c9d8c2;font-size:13px;background:transparent!important}' +
     '#footer .footer-bottom a,#footer .footer-bottom strong{color:#c9d8c2!important}#footer #signature img{filter:grayscale(1) brightness(1.8);opacity:.7}' +
@@ -709,6 +710,8 @@
     'html body.type-detail .cofidis-wrap .btn-cofidis{display:inline-flex!important;align-items:center;gap:8px;background:#fff!important;border:1.5px solid #cfdcc4!important;border-radius:999px!important;padding:8px 16px!important;color:#1b3f20!important;font-weight:600!important;text-transform:none!important;box-shadow:none!important;height:auto!important}' +
     'html body.type-detail .cofidis-wrap .btn-cofidis strong,html body.type-detail .cofidis-wrap .btn-cofidis b{color:#1b3f20!important}html body.type-detail .cofidis-wrap .btn-cofidis:hover,html body.type-detail a.pp_cofidis:hover{border-color:#86BB41!important;background:#f4f9ee!important}' +
     'html body.type-detail .p-to-cart-block{flex-wrap:wrap!important}html body.type-detail .p-to-cart-block>.rs-spl{flex-basis:100%}html body.type-detail a.pp_cofidis{flex-basis:100%;max-width:max-content;display:inline-flex!important;align-items:center;gap:8px;margin-top:10px;padding:6px 14px!important;border:1.5px solid #cfdcc4;border-radius:999px;background:#fff;color:#1b3f20!important;font-weight:600;font-size:14px;text-decoration:none!important;cursor:pointer}html body.type-detail a.pp_cofidis img{height:18px!important;width:auto!important}' +
+    'html body.type-detail .cofidis-wrap .btn-cofidis.hidden{display:none!important}.cofidis-wrap:has(.btn-cofidis.hidden) .rs-cw{display:none!important}' +
+    '.rs-cw{margin:8px 0 0!important;font-size:14px!important;line-height:1.4;font-weight:600;color:#1b3f20!important}html body.type-detail .p-to-cart-block>.rs-cw{flex-basis:100%;margin:6px 0 0!important}' +
     '.rs-spl{margin:8px 0 0;font-size:13.5px;color:#3f4a3c}.rs-spl summary{cursor:pointer;color:#1b3f20;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px}.rs-spl summary::-webkit-details-marker{display:none}.rs-spl summary::after{content:"";width:7px;height:7px;border:solid #1b3f20;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}.rs-spl[open] summary::after{transform:rotate(-135deg);margin-top:3px}' +
     '.rs-spl__b{margin-top:8px;padding:12px 14px;border:1px solid #e3eddb;border-radius:14px;background:#fff;line-height:1.5}.rs-spl__b p{margin:0 0 6px!important}.rs-spl__b p:last-child{margin:0!important}' +
     // počet položek nahoře ve výpisu (listCount)
@@ -1106,7 +1109,7 @@
       '<span class="rs-foot__logos"><img src="' + PAY + 'mceclip2.png" alt="Visa" loading="lazy"><img class="mc" src="' + PAY + 'mceclip1.png" alt="Mastercard" loading="lazy">' +
       '<img class="ap" src="' + PAY + 'mceclip5.png" alt="Apple Pay" loading="lazy"><img class="gp" src="' + PAY + 'mceclip6.png" alt="Google Pay" loading="lazy"></span>' +
       '<span class="t">Převod s QR kódem</span><span class="t">Splátky a nákup na třetiny</span><span class="t">Platba u vás doma při instalaci</span>' +
-      '<a href="/platby/" style="text-decoration:underline!important">Více o platbách</a></div>';
+      '<a href="/platby/" style="text-decoration:underline!important">Více o platbách</a><p class="rs-cw rs-cw--foot">Pozor! Půjčit si peníze stojí peníze.</p></div>';
     try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.celkem) return; var c = box.querySelector('.rs-foot__cnt'), i = box.querySelector('.rs-foot__stars i');
       if (c) c.textContent = d.celkem + ' ověřených hodnocení'; if (i && d.prumer) i.textContent = String(d.prumer).replace('.', ',') + ' z 5';
@@ -2248,6 +2251,9 @@
       if (el.dataset.rsSpl) return; el.dataset.rsSpl = 1;
       if (el.matches('a.pp_cofidis') && !el.querySelector('.rs-spl-t')) { var t = document.createElement('span'); t.className = 'rs-spl-t'; t.textContent = 'Spočítat splátky'; el.appendChild(t); }
       var d = document.createElement('details'); d.className = 'rs-spl'; d.innerHTML = html; el.insertAdjacentElement('afterend', d);
+      /* 2. 12. 2026: zákon o spotřebitelském úvěru (novela od 1. 2. 2027) – u výše splátky přímo pod tlačítkem povinné varování, stejně čitelné */
+      var w = document.createElement('p'); w.className = 'rs-cw'; w.textContent = 'Pozor! Půjčit si peníze stojí peníze.';
+      if (el.matches('.cofidis-wrap')) el.appendChild(w); else el.insertAdjacentElement('afterend', w);
     });
   }
   /* Porovnání robotů (EB audit 27. 10.; doplněk pro Shoptet není → vlastní). Až 4 produkty, uložené v prohlížeči (rs_cmp_v1).
@@ -2413,7 +2419,8 @@
     b.innerHTML = '<div class="rs-paybox__logos"><img src="' + PAY + 'mceclip2.png" alt="Visa" loading="lazy"><img class="mc" src="' + PAY + 'mceclip1.png" alt="Mastercard" loading="lazy"><img src="' + PAY + 'mceclip5.png" alt="Apple Pay" loading="lazy"><img src="' + PAY + 'mceclip6.png" alt="Google Pay" loading="lazy"></div>' +
       '<ul class="rs-paybox__g">' + it(IC.card, 'Kartou nebo mobilem', 'Visa, Mastercard, Apple Pay, Google Pay') + it(IC.qr, 'Převodem s QR kódem', 'nebo online převodem z vaší banky') +
       it(IC.split, 'Na splátky', 'Cofidis, ESSOX, Home Credit') + it(IC.third, 'Na třetiny', 'se Skip Pay') + '</ul>' +
-      '<p class="rs-paybox__f">Všechny platby jsou <b>bez poplatku</b>. Podrobnosti najdete na stránce <a href="/platby/">Platby</a>.</p>';
+      '<p class="rs-cw">Pozor! Půjčit si peníze stojí peníze.</p>' +
+      '<p class="rs-paybox__f">Podrobnosti ke všem způsobům platby najdete na stránce <a href="/platby/">Platby</a>.</p>';
     p.style.display = 'none'; p.insertAdjacentElement('afterend', b);
   }
   /* 31. 10. 22:00 (Michael): dlaždice „Ověřeno zákazníky“ (O nás a další statické stránky) – logo Heureky a aktuální
