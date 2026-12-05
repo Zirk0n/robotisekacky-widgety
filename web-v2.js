@@ -928,7 +928,7 @@
     '@media(max-width:600px){.search-window .search-form .search-input{height:52px!important;font-size:17px!important;padding:0 18px!important}.search-window .search-form .btn-arrow-right{flex-basis:52px!important;width:52px!important;height:52px!important}}' +
     '.search-window .search-whisperer{border-radius:16px!important;border:1px solid var(--rs-line)!important;box-shadow:var(--rs-shadow-hover)!important;overflow:hidden}' +
     '.search-window .search-whisperer a,.search-window .search-whisperer .p-name{color:var(--rs-g)!important;font-size:15px!important}';
-  function css() { if (document.getElementById('rs-web2-css')) return; /* vkládat i když jsou styly v hlavičce (web-global.css): pořadí kaskády – doplňky Shoptetu (sticky header, dlaždice) načítají CSS až v <body> a jinak by naše pravidla přebily */ var s = document.createElement('style'); s.id = 'rs-web2-css'; s.textContent = CSS + CSS_MOB + CSS_REC + CSS_TB + CSS_UI + CSS_SEARCH + CSS_NAV + CSS_K + CSS_404; document.head.appendChild(s); }
+  function css() { if (document.getElementById('rs-web2-css')) return; /* vkládat i když jsou styly v hlavičce (web-global.css): pořadí kaskády – doplňky Shoptetu (sticky header, dlaždice) načítají CSS až v <body> a jinak by naše pravidla přebily */ var s = document.createElement('style'); s.id = 'rs-web2-css'; s.textContent = CSS + CSS_MOB + CSS_REC + CSS_TB + CSS_UI + CSS_SEARCH + CSS_NAV + CSS_K + CSS_404 + CSS_ZZ; document.head.appendChild(s); }
 
   /* 25. 11. 2026 (Michael): vánoční lišta „Doručení do Vánoc“ pod kontaktní lištou, všude kromě objednávky.
      Do 20. 12. 23:59 (pak Michael v neděli pošle objednávky dodavatelům, ti odešlou 21. 12., PPL/DPD doručí do Vánoc).
@@ -1988,7 +1988,7 @@
   /* 4. 12. 2026 – cena služby v dlaždici se čte ze stránky služby (nic natvrdo), jednou za návštěvu; když se nenačte, řádek s cenou se neukáže */
   function kPrice(t, u) {
     var el = t.querySelector('.rs-ktile__c'); if (!el) return;
-    var show = function (v) { if (/^(od )?\d[\d ]*Kč$/.test(v)) { el.textContent = 'Zprovoznění ' + (v.indexOf('od ') === 0 ? v : 'za ' + v); el.hidden = false; } };
+    var show = function (v) { if (/^(od )?\d[\d ]*Kč$/.test(v)) { el.textContent = 'Zprovoznění ' + (v.indexOf('od ') === 0 ? v : 'za ' + v); el.hidden = false; try { zzTile(); } catch (e) {} } };
     var c = null; try { c = sessionStorage.getItem('rs_k_cena'); } catch (e) {}
     if (c) { show(c); return; }
     fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
@@ -2058,6 +2058,100 @@
     '.rs-404__m a{gap:6px;padding:14px}.rs-404__m img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.rs-404__m b{font-size:15px;line-height:1.35;color:#1f261f;font-weight:700}.rs-404__m span{font-size:13px;line-height:1.3;color:#4a7a1f}.rs-404__m strong{font-size:18px;color:#1b3f20;font-weight:800;margin-top:auto;padding-top:4px}' +
     '.rs-404 .rs-404__c{font-size:15.5px;line-height:1.6;color:#3d4a3d;margin:0}.rs-404__c a{color:#1b3f20!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}' +
     '@media(max-width:767px){.empty-content-404.rs-404{padding:6px 0 30px}.rs-404 h1{font-size:26px}.rs-404__k,.rs-404__m{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:28px}.rs-404__s{margin-bottom:26px}.rs-404__s button{padding:0 18px}.rs-404__k b{padding:11px 12px;font-size:14.5px}.rs-404__k b::after{content:none}.rs-404__m a{padding:10px}.rs-404__m b{font-size:14px}}';
+  /* 6. 12. 2026 (Míša: zprovoznění zdarma má být na stránce to hlavní; reklamy se nemění) – roboti se štítkem
+     „Zprovoznění u vás doma zdarma“ (příznak v Shoptetu, spravuje copywriter). Nic natvrdo: které roboty to jsou, se pozná
+     podle štítku, kraje bez příplatku se čtou z příplatku s volbou kraje. Po odebrání štítku všechno samo zmizí.
+     Detail: panel pod galerií bez „od 3 490 Kč“, volba kraje jako čitelný blok u ceny, řádek v plovoucí liště.
+     Titulní stránka a kategorie vysavačů: blok s odkazy na označené roboty. */
+  var ZZ_FLAG = '.flag-zprovozneni-u-vas-doma-zdarma', ZZ_KAT = '/roboticke-vysavace/', ZZ_T = 'Zprovoznění u vás doma zdarma', ZZ_SUF = /\s*\+\s*(instalace|zprovoznění)[^+]*zdarma\s*$/i;
+  function zzKraje(sel) { /* „Praha, Středočeský kraj, Vysočina – zdarma +0 Kč“ → „Praha, Středočeský kraj a Vysočina“ */
+    var o = [].filter.call(sel ? sel.options : [], function (x) { return /zdarma/i.test(x.textContent) && !/^\s*bez /i.test(x.textContent); })[0]; if (!o) return '';
+    var t = o.textContent.replace(/[\s ]+/g, ' ').trim().replace(/\s*\+\s*[\d ]+Kč$/, '').replace(/\s+[–-]\s+zdarma.*$/i, ''), i = t.lastIndexOf(', ');
+    return i > 0 ? t.slice(0, i) + ' a ' + t.slice(i + 2) : t;
+  }
+  function zzIs() { return document.body.classList.contains('type-detail') && [].some.call(document.querySelectorAll(ZZ_FLAG), function (x) { return x.closest('.p-image-wrapper, .p-image') && !x.closest('.product'); }); }
+  function zzDetail() {
+    if (!zzIs()) return; var f = document.getElementById('product-detail-form'); if (!f) return;
+    document.documentElement.classList.add('rs-zzd');
+    var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var sel = f.querySelector('select.surcharge-parameter'), kraje = zzKraje(sel);
+    /* panel pod galerií vytváří widget-prodej.js se zpožděním a s obecným textem služby (cena od …) */
+    var ins = document.querySelector('.rs-install');
+    if (ins && !ins.dataset.rsZz) { ins.dataset.rsZz = 1; var ib = ins.querySelector('.tx b'), is = ins.querySelector('.tx span');
+      if (ib) ib.textContent = ZZ_T; if (is) is.textContent = is.textContent.split(' · ')[0] + (kraje ? ' · ' + kraje + ' bez příplatku' : '');
+      ins.addEventListener('click', function () { kEvt('zdarma_panel_klik'); }); }
+    var tr = sel && sel.closest('tr.surcharge-list');
+    if (tr && kraje && !tr.dataset.rsZz) { tr.dataset.rsZz = 1; tr.classList.add('rs-zzd-tr');
+      var lab = tr.querySelector('th label');
+      if (lab) { var lt = lab.textContent.replace(/\s+/g, ' ').trim().split(/\s+[–-]\s+/)[0]; lab.textContent = /zdarma/i.test(lt) ? lt : lt + ' zdarma';
+        var sub = document.createElement('span'); sub.className = 'rs-zzd-s'; sub.textContent = 'Vyberte kraj, kam za vámi přijedeme. Po objednávce se ozveme a domluvíme termín.'; lab.insertAdjacentElement('afterend', sub); }
+      tr.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.shkRadioSelectList__item')) { tr.classList.remove('rs-zzd-err'); kEvt('zdarma_kraj_volba'); } });
+      sel.addEventListener('change', function () { if (sel.value) tr.classList.remove('rs-zzd-err'); });
+      /* bez vybraného kraje Shoptet do košíku nevloží a jen orámuje možnosti – říct to i slovy a ukázat blok */
+      var ab = f.querySelector('.add-to-cart-button'); if (ab) ab.addEventListener('click', function () { if (sel.required && !sel.value) { tr.classList.add('rs-zzd-err'); var r = tr.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight) tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, true);
+    }
+    if (tr && tr.dataset.rsZz) [].forEach.call(tr.querySelectorAll('.shkRadioSelectList__item'), function (li) {
+      if (li.dataset.rsV) return; var t = li.textContent.replace(/[\s ]+/g, ' ').trim(), m = t.match(/^(.*?)\s*\+\s*([\d ]+)\s*Kč$/); if (!m) return; li.dataset.rsV = 1;
+      var nm = m[1].split(/\s+[–-]\s+/), amt = +m[2].replace(/\s/g, ''), note = (nm[1] || '').trim();
+      var pt = amt ? (note ? note + ' ' : '') + '+' + m[2].trim() + ' Kč' : (/zdarma/i.test(note) ? 'zdarma' : '');
+      li.innerHTML = '<span class="rs-v-n">' + esc(nm[0]) + '</span>' + (pt ? '<span class="rs-v-p' + (amt ? '' : ' rs-v-p--0') + '">' + esc(pt) + '</span>' : ''); li.setAttribute('aria-label', nm[0] + (pt ? ', ' + pt : ''));
+    });
+    var sb = document.querySelector('.rs-sb');
+    if (sb && !sb.dataset.rsZz) { sb.dataset.rsZz = 1; var n = sb.querySelector('.rs-sb__n'), h1 = document.querySelector('.p-detail-inner-header h1'), tx = sb.querySelector('.rs-sb__t');
+      if (n && h1) n.textContent = (h1.firstChild && h1.firstChild.textContent || h1.textContent).replace(/\s+/g, ' ').trim().replace(ZZ_SUF, '');
+      if (tx) { var z = document.createElement('span'); z.className = 'rs-sb__z'; z.textContent = '+ instalace zdarma'; tx.appendChild(z); } }
+  }
+  function zzItems(d) {
+    return [].map.call(d.querySelectorAll('#products > .product'), function (p) {
+      if (!p.querySelector(ZZ_FLAG)) return null;
+      var a = p.querySelector('a.image'), im = a && a.querySelector('img'), n = p.querySelector('[data-micro="name"]'), pr = p.querySelector('.price-final strong'), av = p.querySelector('.availability span'); if (!a || !im || !n || !pr) return null;
+      n = n.cloneNode(true); var ap = n.querySelector('.product-appendix'); if (ap) ap.remove();
+      var o = { u: a.getAttribute('href'), i: (im.getAttribute('data-src') || im.getAttribute('src') || '').trim(), n: n.textContent.replace(/\s+/g, ' ').trim().replace(ZZ_SUF, ''), p: pr.textContent.replace(/\s+/g, ' ').trim() };
+      return /^https:\/\//.test(o.i) && +o.p.replace(/\D/g, '') > 0 && !/nedostupn|ukončen|dotaz/i.test(av ? av.textContent : '') ? o : null;
+    }).filter(Boolean).slice(0, 5);
+  }
+  function zzHtml(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) { return new DOMParser().parseFromString(h, 'text/html'); }); }
+  /* dlaždice služby ve výpisu vysavačů píše cenu zprovoznění – s nabídkou zdarma by si odporovaly */
+  function zzTile() { var el = document.querySelector('.rs-ktile__c'); if (!el || el.hidden || !window.__rsZz) return; var m = el.textContent.match(/^Zprovoznění ((za|od) .*)$/); if (m) el.textContent = 'K vybraným robotům zdarma, jinak ' + m[1]; }
+  function zzBlock() {
+    var b = document.body, hp = b.classList.contains('in-index'), kat = b.classList.contains('type-category') && kType() === 'vysavac';
+    if ((!hp && !kat) || document.querySelector('.rs-zz')) return;
+    var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var ss = function (k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; };
+    var draw = function (items) {
+      if (!items || items.length < (hp ? 2 : 1) || document.querySelector('.rs-zz')) return;
+      var at = hp ? document.querySelector('#content .banners-row') : document.querySelector('.category-top .rs-khero'); if (!at) return;
+      var s = document.createElement('section'); s.className = 'rs-zz rs-zz--' + (hp ? 'hp' : 'kat'); s.setAttribute('aria-label', ZZ_T);
+      s.innerHTML = '<div class="rs-zz__t"><' + (hp ? 'h2' : 'b') + ' class="rs-zz__h">' + ZZ_T + '</' + (hp ? 'h2' : 'b') + '><p class="rs-zz__p">' + (hp ? 'K těmto robotům přijedeme, připojíme je k Wi-Fi, vytvoříme mapu bytu a vše vysvětlíme. ' : '') + '<span class="rs-zz__k"></span></p></div><div class="rs-zz__l">' +
+        items.map(function (o) { return '<a class="rs-zz__c" href="' + esc(o.u) + '"><img src="' + esc(o.i) + '" alt="" loading="lazy" width="423" height="318"><span class="rs-zz__x"><span class="rs-zz__n">' + esc(o.n) + '</span><strong>' + esc(o.p) + '</strong></span></a>'; }).join('') + '</div>';
+      if (hp) { var w = document.createElement('div'); w.className = 'container rs-zz-w'; w.appendChild(s); at.insertAdjacentElement('afterend', w); } else at.insertAdjacentElement('afterend', s);
+      s.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.rs-zz__c')) kEvt(hp ? 'zdarma_blok_hp_klik' : 'zdarma_blok_kat_klik'); });
+      if (kat) { window.__rsZz = items.length; zzTile(); }
+      var kr = function (k) { if (k) s.querySelector('.rs-zz__k').textContent = k + ' bez příplatku, jinam jen dojezd podle kraje.'; };
+      var k = ss('rs_zz_k'); if (k) kr(k); else zzHtml(items[0].u).then(function (d) { var x = zzKraje(d.querySelector('select.surcharge-parameter')); if (x) { ss('rs_zz_k', x); kr(x); } }).catch(function () {});
+    };
+    if (kat) { draw(zzItems(document)); return; }
+    var c = ss('rs_zz'); if (c && c.length) { draw(c); return; }
+    setTimeout(function () { zzHtml(ZZ_KAT).then(function (d) { var it = zzItems(d); if (it.length) ss('rs_zz', it); draw(it); }).catch(function () {}); }, 600);
+  }
+  var CSS_ZZ =
+    'html.rs-zzd .p-variants-block table.detail-parameters,html.rs-zzd .p-variants-block table.detail-parameters>tbody{display:block;width:100%}' +
+    'html.rs-zzd tr.rs-zzd-tr{display:block!important;margin:0 0 4px!important;padding:16px 18px!important;border:1px solid #cfe0bd!important;border-radius:18px;background:#f4f9ee;box-sizing:border-box}' +
+    'html.rs-zzd tr.rs-zzd-tr>th,html.rs-zzd tr.rs-zzd-tr>td{display:block!important;width:100%!important;padding:0!important;text-align:left!important;border:0!important;background:none!important}' +
+    'html.rs-zzd tr.rs-zzd-tr>th label{display:block;margin:0 0 3px!important;font-size:19px!important;line-height:1.25!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;color:#1b3f20!important}' +
+    '.rs-zzd-s{display:block;margin:0 0 12px;font-size:14.5px;line-height:1.45;font-weight:400;color:#3d4a3d;text-transform:none;letter-spacing:0}tr.rs-zzd-err .rs-zzd-s{color:#b3261e;font-weight:700}' +
+    'html.rs-zzd tr.rs-zzd-tr .shkRadioSelectList{display:flex!important;flex-direction:column;gap:7px;margin:0!important;padding:0!important}' +
+    'html.rs-zzd tr.rs-zzd-tr .shkRadioSelectList__item{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box;background:#fff;border-radius:12px;font-size:15px;line-height:1.35}.rs-v-p--0{color:#1d7a22}html.rs-zzd tr.rs-zzd-tr .shkRadioSelectList__item.is-selected{border-color:#2e7d1f!important;box-shadow:0 0 0 1px #2e7d1f}' +
+    '.rs-sb__z{display:none}html.rs-zzd .rs-sb__z{display:block;font-size:13px;font-weight:800;color:#1d7a22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.rs-zzd .rs-sb__a{display:none}@media(max-width:767px){html.rs-zzd .rs-sb__z{font-size:12.5px}}' +
+    '.rs-zz{margin:18px 0;padding:22px 24px;border-radius:22px;background:#1b3f20;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left}' +
+    '.rs-zz .rs-zz__h{display:block;margin:0!important;padding:0;font-size:24px;line-height:1.2;font-weight:800;color:#fff!important;text-transform:none}.rs-zz .rs-zz__p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.9);max-width:74ch}' +
+    '.rs-zz__l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}' +
+    '.rs-zz__c{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:#fff;text-decoration:none!important;color:#1f261f!important;transition:box-shadow .15s}.rs-zz__c:hover,.rs-zz__c:focus-visible{box-shadow:0 0 0 3px #86bb41;outline:0}' +
+    '.rs-zz__c img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.rs-zz__x{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}.rs-zz__n{font-size:14.5px;line-height:1.3;font-weight:700;color:#1f261f}.rs-zz__c strong{margin-top:auto;font-size:16.5px;font-weight:800;color:#1b3f20}' +
+    '@media(min-width:1100px){.rs-zz--hp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:center;padding:26px 28px}.rs-zz--hp .rs-zz__l{margin-top:0}.rs-zz--hp .rs-zz__h{font-size:30px}}' +
+    '.rs-zz--kat{margin:14px 0 8px;padding:16px 18px}.rs-zz--kat .rs-zz__t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.rs-zz--kat .rs-zz__h{font-size:20px}.rs-zz--kat .rs-zz__p{margin:0;font-size:14.5px;max-width:none}.rs-zz--kat .rs-zz__l{margin-top:12px;gap:8px}' +
+    '.rs-zz--kat .rs-zz__c{flex-direction:row;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:12px}.rs-zz--kat .rs-zz__c img{width:62px;flex:0 0 62px;aspect-ratio:1/1}.rs-zz--kat .rs-zz__x{gap:1px}.rs-zz--kat .rs-zz__n{font-size:13.5px;line-height:1.25}.rs-zz--kat .rs-zz__c strong{font-size:14px}' +
+    '@media(max-width:767px){.rs-zz{margin:14px 0;padding:18px 16px;border-radius:18px}.rs-zz .rs-zz__h{font-size:21px}.rs-zz .rs-zz__p{font-size:15px}.rs-zz--kat .rs-zz__h{font-size:18.5px}.rs-zz--kat .rs-zz__p{font-size:14px}.rs-zz__l{display:flex;overflow-x:auto;gap:8px;margin:14px -16px 0;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rs-zz__l::-webkit-scrollbar{display:none}.rs-zz__c{flex:0 0 150px}.rs-zz--kat .rs-zz__c{flex:0 0 218px}}';
   function liveList(url) {
     var my = ++LIVE_N, pr = document.getElementById('products');
     if (pr) pr.classList.add('rs-loading');
@@ -2758,7 +2852,7 @@
       var t = document.createElement('span'); t.className = 'rs-upc-t'; t.textContent = 'Cena bude oznámena'; pr.parentNode.insertBefore(t, pr);
     });
   }
-  function run() { css(); try { calmCheckout(); } catch (e) {} try { noSide(); } catch (e) {} try { blogAll(); } catch (e) {} try { megaPos(); } catch (e) {} try { buyBox(); } catch (e) {} try { svcPage(); } catch (e) {} [0, 900, 2500, 6000].forEach(function (t) { setTimeout(function () { try { relAvail(); } catch (e) {} }, t); }); try { vfTest(); } catch (e) {} try { tabsScroll(); } catch (e) {} try { stickyBuy(); } catch (e) {} [0, 1500, 4000].forEach(function (t) { setTimeout(function () { try { upcomingPrice(); } catch (e) {} }, t); }); try { rsReviewCount(); } catch (e) {} [700, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { rsReviewCount(); } catch (e) {} try { shopRatingTop(); } catch (e) {} try { cleanVariants(); } catch (e) {} try { svcHours(); } catch (e) {} try { svcRealizace(); } catch (e) {} try { reviewDates(); } catch (e) {} }, t); }); try { akceKampan(); } catch (e) {} try { perexFold(); } catch (e) {} setTimeout(function () { try { trustTile(); } catch (e) {} try { payBlock(); } catch (e) {} }, 0); [600, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { heuEnhance(); } catch (e) {} }, t); }); try { copyrightYears(); } catch (e) {} try { headSearch(); } catch (e) {} try { deEmoji(); } catch (e) {} try { listCount(); } catch (e) {} try { hpOrder(); } catch (e) {} try { noSidebar(); } catch (e) {} [1500, 4000].forEach(function (t) { setTimeout(function () { try { deEmoji(); } catch (e) {} try { splatkyInfo(); } catch (e) {} }, t); }); try { splatkyInfo(); } catch (e) {} try { compare(); } catch (e) {} topbar(); try { xmasBar(); } catch (e) {} try { cardPrices(); } catch (e) {} try { appTyp(); } catch (e) {} try { topImgs(); } catch (e) {} try { catNeeds(); } catch (e) {} try { catK(); } catch (e) {} try { page404(); } catch (e) {} try { brandFold(); } catch (e) {} try { revTile(); } catch (e) {} try { reviewDates(); } catch (e) {} try { recentViewed(); } catch (e) {} try { cartPop(); } catch (e) {} [0, 800, 2200, 5000].forEach(function (t) { setTimeout(function () { try { michaelOpinion(); } catch (e) {} }, t); }); try { leadhubTeaser(); } catch (e) {} try { usps(); } catch (e) {} try { benefitCtx(); } catch (e) {} try { availColors(); } catch (e) {} try { [].forEach.call(document.querySelectorAll('img[src*="Sek%C3%A1%C4%8Dky"]'), function (im) { im.src = im.src.replace('Sek%C3%A1%C4%8Dky', 'Seka%C4%8Dky'); }); } catch (e) {} try { var ask = document.querySelector('.type-detail .link-icon.chat'); if (ask && !ask.classList.contains('rs-ask')) { ask.classList.add('rs-ask'); var sp = ask.querySelector('span'); if (sp) sp.innerHTML = '<span class="rs-ei" aria-hidden="true"><svg viewBox="0 0 24 24">' + NI.chat + '</svg></span>Poradit se s výběrem'; ask.title = 'Napište dotaz – odpoví vám Michael'; } } catch (e) {} sealRating(); megaMenu(); footer(); filtersOpen(); sliders(); try { filtersExtra(); } catch (e) {} try { filtersMobile(); } catch (e) {} try { paramTab(); } catch (e) {} try { homeBlocks(); } catch (e) {} try { faqSchema(); } catch (e) {} try { videoSchema(); } catch (e) {} try { orgSchema(); } catch (e) {} benefitCount(); topProducts(); soldOutLast(); try { cartRelated(); } catch (e) {} try { catBlocks(); } catch (e) {} try { checkoutNotes(); } catch (e) {} try { pageCss(); } catch (e) {} }
+  function run() { css(); try { calmCheckout(); } catch (e) {} try { noSide(); } catch (e) {} try { blogAll(); } catch (e) {} try { megaPos(); } catch (e) {} try { buyBox(); } catch (e) {} try { svcPage(); } catch (e) {} [0, 900, 2500, 6000].forEach(function (t) { setTimeout(function () { try { relAvail(); } catch (e) {} }, t); }); try { vfTest(); } catch (e) {} try { tabsScroll(); } catch (e) {} try { stickyBuy(); } catch (e) {} [0, 1500, 4000].forEach(function (t) { setTimeout(function () { try { upcomingPrice(); } catch (e) {} }, t); }); try { rsReviewCount(); } catch (e) {} [700, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { rsReviewCount(); } catch (e) {} try { shopRatingTop(); } catch (e) {} try { cleanVariants(); } catch (e) {} try { svcHours(); } catch (e) {} try { svcRealizace(); } catch (e) {} try { reviewDates(); } catch (e) {} }, t); }); try { akceKampan(); } catch (e) {} try { perexFold(); } catch (e) {} setTimeout(function () { try { trustTile(); } catch (e) {} try { payBlock(); } catch (e) {} }, 0); [600, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { heuEnhance(); } catch (e) {} }, t); }); try { copyrightYears(); } catch (e) {} try { headSearch(); } catch (e) {} try { deEmoji(); } catch (e) {} try { listCount(); } catch (e) {} try { hpOrder(); } catch (e) {} try { noSidebar(); } catch (e) {} [1500, 4000].forEach(function (t) { setTimeout(function () { try { deEmoji(); } catch (e) {} try { splatkyInfo(); } catch (e) {} }, t); }); try { splatkyInfo(); } catch (e) {} try { compare(); } catch (e) {} topbar(); try { xmasBar(); } catch (e) {} try { cardPrices(); } catch (e) {} try { appTyp(); } catch (e) {} try { topImgs(); } catch (e) {} try { catNeeds(); } catch (e) {} try { catK(); } catch (e) {} try { page404(); } catch (e) {} try { zzBlock(); } catch (e) {} [0, 400, 900, 1600, 2600, 4200, 7000].forEach(function (t) { setTimeout(function () { try { zzDetail(); } catch (e) {} }, t); }); try { brandFold(); } catch (e) {} try { revTile(); } catch (e) {} try { reviewDates(); } catch (e) {} try { recentViewed(); } catch (e) {} try { cartPop(); } catch (e) {} [0, 800, 2200, 5000].forEach(function (t) { setTimeout(function () { try { michaelOpinion(); } catch (e) {} }, t); }); try { leadhubTeaser(); } catch (e) {} try { usps(); } catch (e) {} try { benefitCtx(); } catch (e) {} try { availColors(); } catch (e) {} try { [].forEach.call(document.querySelectorAll('img[src*="Sek%C3%A1%C4%8Dky"]'), function (im) { im.src = im.src.replace('Sek%C3%A1%C4%8Dky', 'Seka%C4%8Dky'); }); } catch (e) {} try { var ask = document.querySelector('.type-detail .link-icon.chat'); if (ask && !ask.classList.contains('rs-ask')) { ask.classList.add('rs-ask'); var sp = ask.querySelector('span'); if (sp) sp.innerHTML = '<span class="rs-ei" aria-hidden="true"><svg viewBox="0 0 24 24">' + NI.chat + '</svg></span>Poradit se s výběrem'; ask.title = 'Napište dotaz – odpoví vám Michael'; } } catch (e) {} sealRating(); megaMenu(); footer(); filtersOpen(); sliders(); try { filtersExtra(); } catch (e) {} try { filtersMobile(); } catch (e) {} try { paramTab(); } catch (e) {} try { homeBlocks(); } catch (e) {} try { faqSchema(); } catch (e) {} try { videoSchema(); } catch (e) {} try { orgSchema(); } catch (e) {} benefitCount(); topProducts(); soldOutLast(); try { cartRelated(); } catch (e) {} try { catBlocks(); } catch (e) {} try { checkoutNotes(); } catch (e) {} try { pageCss(); } catch (e) {} }
   window.addEventListener('load', function () { setTimeout(filtersOpen, 300); setTimeout(sealRating, 300); setTimeout(sealRating, 2500); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   /* Shoptet po AJAXu filtrů přepisuje obsah → znovu */
