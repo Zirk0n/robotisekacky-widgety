@@ -101,8 +101,8 @@
     '@media(max-width:991px){.products-block.rs-car>.product{flex-basis:50%!important;max-width:50%!important;width:50%!important}}@media(max-width:560px){.products-block.rs-car>.product{flex-basis:82%!important;max-width:82%!important;width:82%!important}.products-block.rs-car .product .p{margin:10px 8px}}' +
     '.in-index .homepage-group-title{display:block;text-align:center}#filters .has-parametric-slider .more-filters,#filters .rs-has-range .more-filters{display:none!important}' +
     '.rs-car__btn{position:absolute;top:42%;z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:' + G + '!important;color:transparent;font-size:0;cursor:pointer;box-shadow:var(--rs-btn-shadow);transition:transform var(--rs-ease),opacity var(--rs-ease)}' +
-    '.rs-car__btn::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:translate(-65%,-50%) rotate(45deg)}' +
-    '.rs-car__prev{left:-6px}.rs-car__prev::after{transform:translate(-35%,-50%) rotate(-135deg)}.rs-car__next{right:-6px}.rs-car__btn:hover{transform:translateY(-2px)}.rs-car__btn:disabled{opacity:0;pointer-events:none}' +
+    '.rs-car__btn::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:translate(-77%,-50%) rotate(45deg)}' +
+    '.rs-car__prev{left:-6px}.rs-car__prev::after{transform:translate(-23%,-50%) rotate(-135deg)}.rs-car__next{right:-6px}.rs-car__btn:hover{transform:translateY(-2px)}.rs-car__btn:disabled{opacity:0;pointer-events:none}' +
     '@media(max-width:560px){.rs-car__btn{width:38px;height:38px}.rs-car__prev{left:2px}.rs-car__next{right:2px}}' +
     /* filtry: „Zobrazit všechny“ a sbalené sekce na mobilu (třídy přidává skript filtrů) */
     '#filters .filter-section form{max-height:244px;overflow:hidden}#filters .filter-section form fieldset{overflow:auto}#filters .filter-section.filter-showall form{max-height:none;overflow:visible}#filters .filter-section.filter-showall .more-filters{display:none}' +
@@ -719,7 +719,7 @@
     // titulka mobil: šipky banneru nepřekrývají text – dole v rohu, menší
     /* 31. 10. (Michael): na mobilu šipky na protilehlých stranách, dole, aby nezakrývaly text banneru */
     '@media(max-width:767px){html body .carousel .carousel-control,html body #carousel .carousel-control{top:auto!important;bottom:12px!important;transform:none!important;width:38px!important;height:38px!important;margin:0!important}html body .carousel .carousel-control.left,html body #carousel .carousel-control.left{left:12px!important;right:auto!important}html body .carousel .carousel-control.right,html body #carousel .carousel-control.right{right:12px!important;left:auto!important}html body .carousel .carousel-control:hover{transform:none!important}}' +
-    '.rs-ei{display:inline-flex;vertical-align:-3px;margin:0 5px 0 0}.rs-ei svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.benefitBanner__data .rs-ei{margin:0 3px;color:#e0a100}.site-msg .rs-ei{color:#4f8a2a}' +
+    '.rs-ei{display:inline-flex;vertical-align:-3px;margin:0 5px 0 0}html body .rs-ei.rs-ei--solo{margin:0!important;vertical-align:0!important;display:flex!important}.rs-ei svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.benefitBanner__data .rs-ei{margin:0 3px;color:#e0a100}.site-msg .rs-ei{color:#4f8a2a}' +
     // Kontakty (30. 10.): 2 kontaktní karty, „Proč nakoupit u nás“ s odkazy, sociální sítě jen jako doplněk
     '.rs-pg-grid.rs-pg-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-pg-why .rs-pg-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}a.rs-pg-card{text-decoration:none!important;color:inherit!important;transition:transform .15s,box-shadow .15s}a.rs-pg-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(27,63,32,.12)}a.rs-pg-card h3{color:#1b3f20!important}' +
     '.rs-pg-ic svg{display:block}.rs-pg-social{text-align:center;font-size:13.5px;color:#6b7468;margin:18px 0 0!important}.rs-pg-social a{color:#3f5a3c!important}' +
@@ -2371,7 +2371,7 @@
         var f = document.createDocumentFragment(), parts = n.nodeValue.split(/([\u{1F300}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{262F}\u{2631}-\u{2712}\u{2716}-\u{276D}\u{2770}-\u{27BF}\u{2B50}\u{21A9}\u{21AA}\u{231A}\u{231B}\u{23E9}-\u{23F3}\u{2B05}-\u{2B07}])️?/u);
         /* v kontejneru ikony (dlaždice O nás apod.) nesmí zůstat prázdno, když emoji není v mapě → zatržítko */
         var icBox = el.matches && el.matches('.rs-pg-ic, [class$="-ic"], [class*="-ic "]');
-        parts.forEach(function (s) { if (!s) return; var k = MAP[s] || (icBox && RX.test(s) ? 'check' : null); RX.lastIndex = 0; if (k && NI[k]) { var i = document.createElement('span'); i.className = 'rs-ei'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<svg viewBox="0 0 24 24">' + NI[k] + '</svg>'; f.appendChild(i); } else if (!RX.test(s)) f.appendChild(document.createTextNode(s)); RX.lastIndex = 0; });
+        parts.forEach(function (s) { if (!s) return; var k = MAP[s] || (icBox && RX.test(s) ? 'check' : null); RX.lastIndex = 0; if (k && NI[k]) { var i = document.createElement('span'); i.className = 'rs-ei'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<svg viewBox="0 0 24 24">' + NI[k] + '</svg>'; f.appendChild(i); } else if (!RX.test(s)) { var tx = s.replace(/[\uFE0E\uFE0F]/g, ''); if (tx) f.appendChild(document.createTextNode(tx)); } RX.lastIndex = 0; });
         n.parentNode.replaceChild(f, n);
       });
     }
@@ -2388,6 +2388,10 @@
       return NodeFilter.FILTER_ACCEPT; } }), list = [], t;
     while ((t = w.nextNode())) list.push(t.parentElement);
     list.forEach(function (el) { delete el.dataset.rsNoEmoji; swap(el); });
+    /* 6. 12.: ikona sama v rámečku s pevnou šířkou (kroužek výhod, čtverec u instalace) – bez odsazení určeného pro text,
+       jinak sedí 2,5 px vlevo od středu. Rámeček široký jen jako ikona se nechává (odsazení tam dělá mezeru před textem).
+       Kontroluje se při každém průchodu, styly šablon se načítají později než skript. */
+    [].forEach.call(document.querySelectorAll('.rs-ei:not(.rs-ei--solo)'), function (i) { var b = i.parentElement; if (b && b.children.length === 1 && !b.textContent.trim() && b.getBoundingClientRect().width - i.getBoundingClientRect().width > 9) i.classList.add('rs-ei--solo'); });
   }
   /* Splátky v detailu: obě kalkulačky Cofidisu zůstávají, k oběma skryté vysvětlení rozdílu (údaje z kalkulaček 27. 10. 2026,
      konkrétní RPSN a částky se mění podle ceny a nabídky Cofidisu → v textu jen principy, ne čísla) */
