@@ -2460,8 +2460,9 @@
     list.forEach(function (el) { delete el.dataset.rsNoEmoji; swap(el); });
     /* 6. 12.: ikona sama v rámečku s pevnou šířkou (kroužek výhod, čtverec u instalace) – bez odsazení určeného pro text,
        jinak sedí 2,5 px vlevo od středu. Rámeček široký jen jako ikona se nechává (odsazení tam dělá mezeru před textem).
+       8. 12.: řádkový rodič (zatržítko samotné ve <span> v krátkém popisu) rámeček není – jinak ikona skočí na vlastní řádek.
        Kontroluje se při každém průchodu, styly šablon se načítají později než skript. */
-    [].forEach.call(document.querySelectorAll('.rs-ei:not(.rs-ei--solo)'), function (i) { var b = i.parentElement; if (b && b.children.length === 1 && !b.textContent.trim() && b.getBoundingClientRect().width - i.getBoundingClientRect().width > 9) i.classList.add('rs-ei--solo'); });
+    [].forEach.call(document.querySelectorAll('.rs-ei:not(.rs-ei--solo)'), function (i) { var b = i.parentElement; if (b && b.children.length === 1 && !b.textContent.trim() && getComputedStyle(b).display !== 'inline' && b.getBoundingClientRect().width - i.getBoundingClientRect().width > 9) i.classList.add('rs-ei--solo'); });
   }
   /* Splátky v detailu: obě kalkulačky Cofidisu zůstávají, k oběma skryté vysvětlení rozdílu (údaje z kalkulaček 27. 10. 2026,
      konkrétní RPSN a částky se mění podle ceny a nabídky Cofidisu → v textu jen principy, ne čísla) */
