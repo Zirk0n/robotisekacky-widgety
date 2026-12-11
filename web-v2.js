@@ -511,9 +511,9 @@
        přeskládání „nákupní box nahoru“ z dopoledne zrušeno; Do košíku je dosažitelné přes plovoucí bublinu */
     /* plovoucí bublina Do košíku (stickyBuy): jen mobil, vzdušná pilulka s odsazením od okrajů (Michael: ne celá lišta);
        objeví se, když nákupní tlačítko není na obrazovce; vpravo místo pro chat, telefon a hláška se posunou nad ni */
-    /* 25. 11. 2026 (Michael + Blakar): připravované modely 2027 – na webu bez ceny (cena v Shoptetu je jen zástupná). Seznam kódů i v UPC_CODES. */
-    'body:has(#product-detail-form meta[itemprop="productID"][content="2548"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2551"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2554"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2557"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2560"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2563"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out){display:none!important}' +
-    '.p[data-micro-product-id="2548"] .prices,.p[data-micro-product-id="2551"] .prices,.p[data-micro-product-id="2554"] .prices,.p[data-micro-product-id="2557"] .prices,.p[data-micro-product-id="2560"] .prices,.p[data-micro-product-id="2563"] .prices{visibility:hidden!important;height:0!important;overflow:hidden!important}' +
+    /* 25. 11. 2026 (Michael + Blakar): připravované modely 2027 – na webu bez ceny (cena v Shoptetu je jen zástupná). Seznam kódů i v UPC_CODES. 11. 12. 2026: LUBA 4 3000F/6000F/12000F (2548, 2551, 2554) odebrány – Blakar uvolnil ceny, předobjednávka. */
+    'body:has(#product-detail-form meta[itemprop="productID"][content="2557"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2560"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out),body:has(#product-detail-form meta[itemprop="productID"][content="2563"]) :is(.p-final-price-wrapper,.price-additional,.price-measure,.watchdog,.rs-spl,.rs-cw,.cofidis-wrap,.p-to-cart-block .delivery-time,tr.sold-out){display:none!important}' +
+    '.p[data-micro-product-id="2557"] .prices,.p[data-micro-product-id="2560"] .prices,.p[data-micro-product-id="2563"] .prices{visibility:hidden!important;height:0!important;overflow:hidden!important}' +
     '.rs-upc{margin:10px 0 6px;padding:12px 14px;border-radius:12px;background:#f1f7ea;color:#1b3f20;font-size:15px;line-height:1.45}.rs-upc a{color:#3d7a1f;font-weight:600}.rs-upc-t{display:block;font-weight:600;color:#1b3f20;font-size:14px;margin:4px 0}' +
     '.rs-sb{display:none}' +
     /* 10. 11. (Michael): bublina i na počítači (uprostřed dole, jen na šířku obsahu), ukazuje slevu; na mobilu bez
@@ -2912,7 +2912,7 @@
   }
 
   /* připravované modely bez ceny (25. 11. 2026): poznámka místo ceny na detailu i v dlaždicích */
-  var UPC_CODES = ['2548', '2551', '2554', '2557', '2560', '2563'];
+  var UPC_CODES = ['2557', '2560', '2563'];
   function upcomingPrice() {
     var m = document.querySelector('#product-detail-form meta[itemprop="productID"]');
     if (m && UPC_CODES.indexOf(m.getAttribute('content')) > -1 && !document.querySelector('.rs-upc')) {
