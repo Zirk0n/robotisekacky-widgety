@@ -2263,7 +2263,7 @@
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var t = document.createElement('div'); t.className = 'product rs-revtile';
     t.innerHTML = '<a class="p rs-revtile__in" href="/hodnoceni-obchodu/"><span class="rs-revtile__l"><span class="rs-revtile__top"><img src="' + HEU_LOGO + '" alt="Ověřeno zákazníky – Heureka" width="64" height="64"><span><b class="rs-revtile__avg" data-rs-review-avg>5,0</b><span class="rs-stars" aria-hidden="true">★★★★★</span></span></span>' +
-      '<span class="rs-revtile__cnt"><b data-rs-review-count>424</b> ověřených hodnocení obchodu</span></span><span class="rs-revtile__r"><span class="rs-revtile__q" aria-live="polite"></span><span class="rs-revtile__more">Přečíst hodnocení →</span></span></a>';
+      '<span class="rs-revtile__cnt"><b data-rs-review-count>424</b> ověřených hodnocení obchodu</span></span><span class="rs-revtile__r"><span class="rs-revtile__q"></span><span class="rs-revtile__more">Přečíst hodnocení →</span></span></a>';
     pr.insertBefore(t, items[kat]); revTileSize();
     if (!window.rsRevRz) { window.rsRevRz = 1; var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(revTileSize, 150); }); }
     revData().then(function (d) {
@@ -2374,14 +2374,14 @@
     c.innerHTML = '<a href="/o-nas/" class="rs-hc__img"><img src="' + FOTO + '" alt="Michael Boháček" width="44" height="44"></a><span><small>Poradí vám Michael</small>' +
       '<a href="tel:' + TEL + '"><b>' + TELT + '</b></a><small class="rs-hc__hrs">' + HOURS + '</small><a class="rs-hc__mail" href="mailto:' + MAIL + '">' + MAIL + '</a></span>'; w.appendChild(c);
     var inp = f.querySelector('input.search-input'), root = document.documentElement;
-    /* běžící nápověda v poli (jen když je prázdné a bez fokusu; při omezení animací statický text) */
+    /* běžící nápověda v poli (jen když je vidět, prázdné a bez fokusu; při omezení animací statický text) */
     if (inp) {
       inp.setAttribute('placeholder', 'Hledat: ' + HS_HINTS[0]);
       if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         var hi = 0, ch = 0, del = false;
         (function tick() {
           var word = HS_HINTS[hi], wait = 70;
-          if (document.activeElement !== inp && !inp.value) {
+          if (document.activeElement !== inp && !inp.value && inp.getClientRects().length) {
             if (!del) { ch++; if (ch >= word.length) { del = true; wait = 1800; } } else { ch -= 2; wait = 30; if (ch <= 0) { ch = 0; del = false; hi = (hi + 1) % HS_HINTS.length; wait = 400; } }
             inp.setAttribute('placeholder', 'Hledat: ' + word.slice(0, ch));
           } else wait = 600;
