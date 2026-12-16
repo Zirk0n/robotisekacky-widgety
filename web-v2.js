@@ -826,6 +826,7 @@
     '.rs-stars{color:#f5b301!important;letter-spacing:1px;font-size:1em;line-height:1;white-space:nowrap}' +
     '.rs-heu-meta{display:flex!important;align-items:center;flex-wrap:wrap;gap:3px 6px;margin-top:2px;font-size:13px;font-weight:600;color:#4f5f51;line-height:1.2}.rs-heu-meta b{color:#1b3f20}' +
     '.rs-heu-ic{background:#fff!important;border:1px solid #f1e3a8!important;overflow:hidden;padding:2px!important}.rs-heu-ic img.rs-heu-seal{width:100%!important;height:100%!important;object-fit:contain;display:block;max-width:none!important}' +
+    '.rs-heu-card{position:relative}.rs-heu-card>h3{padding-right:54px}img.rs-heu-seal--card{position:absolute;top:16px;right:16px;width:44px!important;height:44px!important;margin:0!important;border-radius:0!important;box-shadow:none!important}' +
     '.rs-usps a.rs-heu-item small{display:block}@media(max-width:480px){.rs-usps a.rs-heu-item small{display:none}}' +
     '.rs-pg-ic.rs-pg-ic--heu{background:#fff!important;border:1px solid #f1e3a8;display:grid;place-items:center}.rs-pg-ic--heu img{width:40px;height:40px;display:block}' +
     '.rs-pg-rating{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 8px!important;font-size:15px;color:#3d4a3d}.rs-pg-rating__n{font-size:20px;color:#1b3f20}.rs-pg-rating__s{color:#f5b301;letter-spacing:1px;font-size:16px}.rs-pg-rating b[data-rs-review-count]{color:#1b3f20}' +
@@ -2677,6 +2678,7 @@
     hits.forEach(function (t) {
       var el = t.parentElement, item = el.closest('a, li') || el.parentElement; if (!item || item.dataset.rsHeu) return; item.dataset.rsHeu = 1; item.classList.add('rs-heu-item');
       var ic = item.querySelector('i, .rs-ico, .rs-ei, [class*="__ic"], [class*="-ic"]'); if (ic && !ic.contains(t)) { ic.classList.add('rs-heu-ic'); ic.innerHTML = '<img class="rs-heu-seal" src="' + HEU_LOGO + '" alt="Ověřeno zákazníky – Heureka">'; }
+      else if (!ic && item.classList.contains('rs-pg-card')) { item.classList.add('rs-heu-card'); item.insertAdjacentHTML('afterbegin', '<img class="rs-heu-seal--card" src="' + HEU_LOGO + '" alt="Ověřeno zákazníky – Heureka" width="44" height="44">'); } /* 16. 12. 2026: dlaždice bez ikony (Kontakty) dostane pečeť do rohu */
       var m = document.createElement('span'); m.className = 'rs-heu-meta'; m.innerHTML = '<span class="rs-stars" aria-label="5 z 5 hvězdiček">★★★★★</span><span><b data-rs-review-count>400</b> hodnocení</span>';
       if (el === item) item.appendChild(m); else el.insertAdjacentElement('afterend', m);
     });
