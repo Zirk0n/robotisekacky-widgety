@@ -771,7 +771,7 @@
     '.rs-mnav-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 14px 90px}.rs-mnav-info a{display:block;padding:10px 12px;border:1px solid ' + LINE + ';border-radius:12px;background:#fff;color:' + G + '!important;font-weight:700;font-size:14px;text-decoration:none!important}}' +
     '@media(max-width:767px){html body .cart-table tr.rs-rel{display:block!important;width:100%!important}html body .cart-table tr.rs-rel>td{max-width:none!important;width:100%!important;display:block!important;box-sizing:border-box}}' +
     /* 16. 12. 2026: pokladna – skupina úvěrových plateb (payFold); telefon: v krocích objednávky bez tlačítka Menu a odkazů v horním pruhu */
-    '#order-billing-methods{display:flex;flex-direction:column}#order-billing-methods>*{order:1}#order-billing-methods>.rs-uver{order:2}#order-billing-methods>.rs-uver-r{order:3}#order-billing-methods:not(.rs-uver-open)>.rs-uver-r:not(:has(input:checked)){display:none!important}.rs-uver{margin:10px 0 0;border:1px solid #d9e2d2;border-radius:14px;background:#fff}#order-billing-methods.rs-uver-open>.rs-uver{margin-bottom:6px}.rs-uver__b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px 6px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}.rs-uver__b b{display:block;font-size:15.5px;color:#1f261f}.rs-uver__n{display:block;font-size:13px;line-height:1.4;color:#5f6b60;margin-top:2px;font-weight:400}.rs-uver__b::after{content:"";flex:0 0 9px;width:9px;height:9px;border-right:2px solid #1b3f20;border-bottom:2px solid #1b3f20;transform:rotate(45deg);margin:-4px 6px 0 0}.rs-uver__b[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}.rs-uver__b:focus-visible{outline:2px solid #86bb41;outline-offset:2px;border-radius:12px}.rs-uver__w{margin:0;padding:0 16px 12px;font-size:13.5px;font-weight:700;color:#1f261f}@media(max-width:767px){body.ordering-process:not(.in-kosik) .navigation-buttons a[data-target="navigation"],body.ordering-process:not(.in-kosik) .rs-mtop__nav{display:none!important}body.ordering-process:not(.in-kosik) aside.sidebar-left{visibility:hidden}}' +
+    '#order-billing-methods{display:flex;flex-direction:column}#order-billing-methods>*{order:1}#order-billing-methods>.rs-uver{order:2}#order-billing-methods>.rs-uver-r{order:4}#order-billing-methods>.rs-uver-b{order:3}#order-billing-methods:not(.rs-uver-open)>.rs-uver-r:not(:has(input:checked)){display:none!important}.rs-uver{margin:10px 0 0;border:1px solid #d9e2d2;border-radius:14px;background:#fff}#order-billing-methods.rs-uver-open>.rs-uver{margin-bottom:6px}.rs-uver__b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px 6px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}.rs-uver__b b{display:block;font-size:15.5px;color:#1f261f}.rs-uver__n{display:block;font-size:13px;line-height:1.4;color:#5f6b60;margin-top:2px;font-weight:400}.rs-uver__b::after{content:"";flex:0 0 9px;width:9px;height:9px;border-right:2px solid #1b3f20;border-bottom:2px solid #1b3f20;transform:rotate(45deg);margin:-4px 6px 0 0}.rs-uver__b[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}.rs-uver__b:focus-visible{outline:2px solid #86bb41;outline-offset:2px;border-radius:12px}.rs-uver__w{margin:0;padding:0 16px 12px;font-size:13.5px;font-weight:700;color:#1f261f}@media(max-width:767px){body.ordering-process:not(.in-kosik) .navigation-buttons a[data-target="navigation"],body.ordering-process:not(.in-kosik) .rs-mtop__nav{display:none!important}body.ordering-process:not(.in-kosik) aside.sidebar-left{visibility:hidden}}' +
     '.rs-coupon-link,.discount-coupon button.rs-coupon-link{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:' + G + '!important;text-decoration:underline;font-weight:600!important;cursor:pointer;font-size:14px}' +
     // statické stránky s prázdným levým panelem → obsah na celou šířku (O nás, Kontakty…)
     'body.rs-nosb .sidebar-left{display:none!important}body.rs-nosb .content-wrapper-in>#content{width:100%!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;float:none!important;flex:1 1 100%!important}' +
@@ -2615,18 +2615,22 @@
     var rows = [].filter.call(box.children, function (e) { return e.classList.contains('radio-wrapper'); });
     var nm = function (e) { return ((e.querySelector('.shipping-billing-name') || e).textContent || '').replace(/\s+/g, ' ').trim(); };
     var uver = rows.filter(function (e) { return RX.test(nm(e)); });
-    if (uver.length < 3 || uver.length === rows.length) return;
-    rows.forEach(function (e) { e.classList.toggle('rs-uver-r', uver.indexOf(e) > -1); });
+    /* 16. 12. 2026 (Míša): do skupiny patří i online bankovní převod, na očích má zůstat převod s QR kódem */
+    var bank = rows.filter(function (e) { return uver.indexOf(e) < 0 && /online.{0,12}převod|výběr banky/i.test(nm(e)); }), skup = uver.concat(bank);
+    if (uver.length < 3 || skup.length === rows.length) return;
+    rows.forEach(function (e) { e.classList.toggle('rs-uver-r', skup.indexOf(e) > -1); e.classList.toggle('rs-uver-b', bank.indexOf(e) > -1); });
     var h = box.querySelector(':scope > .rs-uver');
     if (!h) {
       h = document.createElement('div'); h.className = 'rs-uver';
-      h.innerHTML = '<button type="button" class="rs-uver__b" aria-expanded="false"><span><b>Splátky a odložená platba</b><span class="rs-uver__n"></span></span></button><p class="rs-uver__w">Pozor! Půjčit si peníze stojí peníze.</p>';
+      h.innerHTML = '<button type="button" class="rs-uver__b" aria-expanded="false"><span><b></b><span class="rs-uver__n"></span></span></button><p class="rs-uver__w">Pozor! Půjčit si peníze stojí peníze.</p>';
       box.appendChild(h);
       h.querySelector('button').addEventListener('click', function () { var o = !box.classList.contains('rs-uver-open'); box.classList.toggle('rs-uver-open', o); this.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     }
     var zn = []; uver.forEach(function (e) { (nm(e).match(ZN) || []).forEach(function (z) { if (zn.indexOf(z) < 0) zn.push(z); }); });
-    h.querySelector('.rs-uver__n').textContent = zn.length ? zn.join(', ') : uver.length + ' možností';
-    if (uver.some(function (e) { var i = e.querySelector('input[type=radio]'); return i && i.checked; })) { box.classList.add('rs-uver-open'); h.querySelector('button').setAttribute('aria-expanded', 'true'); }
+    var bn = bank.length ? nm(bank[0]).replace(/\s*\(.*$/, '') : '';
+    h.querySelector('.rs-uver__b b').textContent = bn ? 'Další způsoby platby' : 'Splátky a odložená platba';
+    h.querySelector('.rs-uver__n').textContent = (bn ? bn + ', splátky a odložená platba: ' : '') + (zn.length ? zn.join(', ') : uver.length + ' možností');
+    if (skup.some(function (e) { var i = e.querySelector('input[type=radio]'); return i && i.checked; })) { box.classList.add('rs-uver-open'); h.querySelector('button').setAttribute('aria-expanded', 'true'); }
   }
   function calmCheckout() {
     /* 31. 10. večer Michael: načasování lišty Leadhub vrátit (zobrazuje se zase hned) – zůstává jen skrytí v košíku/objednávce a v otevřeném menu */
