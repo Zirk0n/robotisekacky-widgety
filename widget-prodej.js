@@ -19,7 +19,7 @@ var CFG={
  sekacka:{
   svcUrl:'/instalace-sekacek/',
   advisorS:'Michael Boháček, majitel – poradím podle vaší zahrady a sekačku vám můžeme i nainstalovat.',
-  install:['Nainstalujeme vám ji na zahradě','Mapa, hranice, zakázané zóny i plán sekání · bezdrátové od 9 499 Kč · po celé ČR'],
+  install:['Nainstalujeme vám ji na zahradě','Mapa, hranice, zakázané zóny i plán sekání · bezdrátové od 9 999 Kč · po celé ČR'],
   usp:[['🛠️','Instalace a nastavení po celé ČR',1],['💬','Poradíme podle vaší zahrady',0,'/kontakty/'],['↩︎','Vrácení do 14 dnů bez dohadů',0,'/reklamace-a-vraceni-zbozi/'],['⭐','Ověřeno zákazníky – Heureka 5,0',0,'/hodnoceni-obchodu/']],
   skip:/instalac|obhlídk|servis|nůž|nože|čepel|garáž|domeček|kabel|drát|kolík|anténa|modul|kol[oa] |baterie/i
  },
