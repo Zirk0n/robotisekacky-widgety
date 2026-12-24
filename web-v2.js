@@ -93,7 +93,7 @@
     /* --- vlastní základ webu (17. 10. 2026) – napsáno od nuly, nahrazuje vzhled agentury MIME (jejich kód nekopírujeme) --- */
     ':root body,:root body h1,:root body h2,:root body h3,:root body h4,:root body h5,:root body h6,:root body .h1,:root body .h2,:root body .h3,:root body .h4,:root body #navigation,:root body .menu-helper,:root body .p-detail-tabs,:root body .cart-table .main-link,:root body .btn,:root body button,:root body input,:root body select,:root body textarea{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}' +
     'html{font-size:16px}body{-webkit-font-smoothing:antialiased;color:#4b4f49;font-size:16px}a{color:' + G + '}li::marker{color:' + G + '}' +
-    '.in-index{overflow-x:hidden}.in-index .top-products-wrapper,.in-index .shp-tabs-row{display:none!important}.in-index .tab-content>#homepageProducts2{display:block!important;opacity:1!important}' +
+    '.in-index{overflow-x:hidden}.in-index .top-products-wrapper,.in-index .shp-tabs-row{display:none!important}.in-index .tab-content>#homepageProducts2,.in-index .tab-content>.tab-pane.active+.tab-pane{display:block!important;opacity:1!important}' +
     '.detail-parameters tr,.detail-parameters-wrapper tr{border-bottom:1px solid ' + LINE + '}.browse-p .p-prev,.browse-p .p-next{color:' + L + '!important;background:none!important}' +
     /* karusel produktů na titulce (vlastní, bez knihovny): vodorovné posouvání se zarovnáním + naše šipky */
     '.rs-car-w{position:relative}.products-block.rs-car{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 22px!important;margin-bottom:-14px!important}.products-block.rs-car::-webkit-scrollbar{display:none}' +
@@ -482,7 +482,7 @@
        Související, Videa, Hodnocení, Diskuzi…), co se nevejde, posouvá se do strany (tabsScroll) */
     '.p-detail-tabs{border:0!important;box-shadow:none!important;display:flex!important;flex-wrap:nowrap!important;gap:2px;margin:0!important;padding:0!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.p-detail-tabs::-webkit-scrollbar{display:none}' +
     '.p-detail-tabs .shp-tab{border:0!important;margin:0!important;background:none!important;flex:0 0 auto!important;float:none!important}' +
-    '.p-detail-tabs .shp-tab-link{display:inline-block;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;color:#5d6b5d!important;font-weight:600!important;font-size:15px!important;line-height:1.3!important;padding:10px 12px 9px!important;text-transform:none!important;white-space:nowrap;box-shadow:none!important}' +
+    '.p-detail-tabs .shp-tab-link{display:inline-block;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;color:#5d6b5d!important;font-weight:600!important;font-size:14px!important;line-height:1.3!important;padding:9px 9px 8px!important;text-transform:none!important;white-space:nowrap;box-shadow:none!important}' +
     '.p-detail-tabs .shp-tab-link:hover{background:none!important;color:' + G + '!important}' +
     '.p-detail-tabs .shp-tab.active .shp-tab-link{background:none!important;color:' + G + '!important;border-bottom-color:' + G + '!important;font-weight:700!important}' +
     '.p-detail-tabs .shp-tab::before,.p-detail-tabs .shp-tab::after,.p-detail-tabs::after{display:none!important}' +
@@ -1828,7 +1828,7 @@
   function needsBlock(type, opt) {
     opt = opt || {}; if (opt.base) NBASE = opt.base;
     var sec = document.createElement('section'); sec.className = 'rsn' + (opt.compact ? ' rsn--cat' : ''); sec.setAttribute('aria-label', 'Výběr podle toho, co potřebujete');
-    var types = opt.tabs ? Object.keys(NEEDS) : [type], cur = type || types[0], sel = [];
+    var types = opt.tabs ? (opt.order ? opt.order.filter(function (k) { return NEEDS[k]; }) : Object.keys(NEEDS)) : [type], cur = type || types[0], sel = [];
     /* 31. 10. (Michael): na titulní straně bez zaškrtávání – dlaždice rovnou prokliknou do kategorie s filtrem,
        další potřeby si zákazník zaškrtne až v kategorii (živý rozcestník #rsn) */
     var links = !!opt.tabs && !opt.live;
