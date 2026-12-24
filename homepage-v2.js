@@ -41,7 +41,7 @@
     ] }
   };
   var SVC = [
-    [H + 'img-5724.webp', 'Instalace robotické sekačky', 'Projedeme s robotem zahradu, nastavíme hranice, zakázané zóny i plán sekání a všechno vysvětlíme. Po celé ČR.', 'od 7 999 Kč', '/instalace-sekacek/'],
+    [H + 'img-5724.webp', 'Instalace robotické sekačky', 'Projedeme s robotem zahradu, nastavíme hranice, zakázané zóny i plán sekání a všechno vysvětlíme. Po celé ČR.', 'od 9 999 Kč', '/instalace-sekacek/'],
     [H + '574383985-10161740614830318-642273909269.webp', 'Zprovoznění vysavače doma', 'Připojíme robota k Wi-Fi, vytvoříme mapu a plán úklidu a v klidu vás zaučíme. Praha a Středočeský kraj bez příplatku.', 'od 3 490 Kč', '/zprovozneni-robotickeho-vysavace/'],
     [H + 'predvedeni-aiper-scuba-v3-u-vas-doma.webp', 'Předvedení na vašem bazénu', 'Vybrané bazénové vysavače vyzkoušíte přímo ve svém bazénu ještě před nákupem. Bez závazku ke koupi.', 'od 3 490 Kč', '/predvedeni-bazenovych-vysavacu/'],
     [H + 'img-7219.webp', 'Zimní servis a uskladnění', 'Přijedeme si pro robota, vyčistíme ho, vyměníme nože a přes zimu ho u nás uskladníme a dobíjíme.', 'od 3 500 Kč', '/zimni-servis-a-cisteni-robota/']
@@ -228,7 +228,7 @@
     var sec = el('section', 'rsh rsr3', '<h2>Naše realizace</h2><p class="rsh-sub">Skutečné instalace a zprovoznění u našich zákazníků. U každé píšeme, co jsme na místě řešili.</p>' +
       '<div class="rsr3-g">' + R3.map(card).join('') + '</div>' +
       '<button type="button" class="rsr3-more">Zobrazit další realizace</button>' +
-      '<p class="rsr3-cta"><span>Máte podobnou zahradu?</span> <a href="mailto:' + MAIL + '?subject=' + subj + '">Pošlete fotky, poradím vám</a><a href="/instalace-sekacek/">Instalace sekaček od 7 999 Kč →</a></p>');
+      '<p class="rsr3-cta"><span>Máte podobnou zahradu?</span> <a href="mailto:' + MAIL + '?subject=' + subj + '">Pošlete fotky, poradím vám</a><a href="/instalace-sekacek/">Instalace sekaček od 9 999 Kč →</a></p>');
     sec.querySelector('.rsr3-more').addEventListener('click', function () { sec.classList.add('rsr3--all'); this.remove(); });
     return sec;
   }
