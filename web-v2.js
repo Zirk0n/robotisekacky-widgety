@@ -547,7 +547,7 @@
     'body.ordering-process ol.cart-header li,body.ordering-process ol.cart-header li a,body.ordering-process ol.cart-header li strong,body.ordering-process ol.cart-header li span,body.ordering-process ol.cart-header li::before,body.ordering-process ol.cart-header li a::before,body.ordering-process ol.cart-header li strong::before{font-size:13px!important;line-height:1.2!important;white-space:normal!important}' +
     'body.in-kosik aside.sidebar-left{display:none}body.in-kosik table.cart-table tr.removeable{padding-top:12px}.rs-sb--cart .rs-sb__t{padding-left:6px}' +
     'html body.type-detail .p-short-description,html body.type-detail .p-short-description p,html body.type-detail .p-short-description span,html body.type-detail .p-short-description strong{font-size:16px;line-height:1.45}html body.type-detail .p-short-description p{margin:6px 0}' +
-    '.rs-fit{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rs-fit li{background:#fff;border:1px solid #e3eed8;border-radius:14px;padding:8px 10px;min-width:0}.rs-fit li>span{display:block;font-size:13px;line-height:1.3;color:#5a6b56}.rs-fit li>b{display:block;font-size:15px;line-height:1.25;color:#1b3f20;font-weight:800;margin-top:2px}}' +
+    'ul.rs-fit{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}ul.rs-fit>li{background:#fff;border:1px solid #e3eed8;border-radius:14px;padding:8px 10px;min-width:0}ul.rs-fit>li>span{display:block;font-size:13px;line-height:1.3;color:#5a6b56}ul.rs-fit>li>b{display:block;font-size:15px;line-height:1.25;color:#1b3f20;font-weight:800;margin-top:2px}}' +
     '.type-detail .p-to-cart-block .add-to-cart-button,.type-detail .p-to-cart-block .btn-conversion{background:' + G + '!important;border-color:' + G + '!important;color:#fff!important;border-radius:999px!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;padding-left:26px!important;padding-right:26px!important;box-shadow:0 10px 22px rgba(27,63,32,.18)}' +
     '.type-detail .p-to-cart-block .add-to-cart-button:hover{background:' + L + '!important;border-color:' + L + '!important}' +
     '.type-detail .p-to-cart-block .quantity{border-radius:999px!important;overflow:hidden;border:1px solid ' + LINE + '!important}' +
@@ -1801,10 +1801,10 @@
       { i: 'gift', t: 'Kupuji rodičům', d: 'Nejvíc pomůže plně automatická stanice. A zprovozníme ho přímo u rodičů doma.', p: { 228: [459], 180: [465] }, a: ['/zprovozneni-robotickeho-vysavace/', 'Zprovoznění u rodičů doma'] }
     ] },
     sekacka: { label: 'Robotická sekačka', base: '/roboticke-bezdratove-sekacky/', what: 'sekačky', items: [
-      { i: 'slope', t: 'Zahrada ve svahu', d: 'Do prudšího svahu patří čtyřkolky (AWD) – obvykle 65 % (33°) a víc. Na mokré trávě si nechte rezervu.', p: { 40: [663, 672, 730, 2264, 2258] } },
+      { i: 'slope', t: 'Zahrada ve svahu', d: 'Do prudšího svahu patří čtyřkolky (AWD) – obvykle 65 % (33°) a víc. Na mokré trávě si nechte rezervu.', p: { 40: [663, 672, 730, 2264, 2258, 2885] } },
       /* 27. 10.: sekačkám doplněn filtrační parametr Navigace (LiDAR 468, Kamera (AI Vision) 2797, RTK GPS 2800) – nastroje/web/param-pridat.mjs */
       { i: 'tree', t: 'Hodně stromů a vysoké budovy', d: 'Stromy a domy ruší GPS/RTK. Spolehlivější jsou sekačky s LiDARem, které signál z oblohy nepotřebují.', p: { 183: [468] } },
-      { i: 'big', t: 'Velká zahrada', d: 'Plocha od výrobce je strop, ne doporučení. Vybírejte s rezervou.', p: { 28: [124, 2148, 2163, 2252, 136, 2166, 2169] }, g: 'plocha' },
+      { i: 'big', t: 'Velká zahrada', d: 'Plocha od výrobce je strop, ne doporučení. Vybírejte s rezervou.', p: { 28: [124, 2148, 2163, 2252, 136, 2166, 2169, 2879] }, g: 'plocha' },
       { i: 'sprout', t: 'Menší zahrada do 1 000 m²', d: 'Nepotřebujete nejvýkonnější model. Důležitější je přesnost u záhonů a sekání k okrajům.', p: { 28: [2142, 154, 2181, 2130, 2178] }, g: 'plocha' },
       { i: 'map', t: 'Více ploch a úzké průjezdy', d: 'Oddělené části a průchody nastavíme při instalaci – zóny i trasy mezi nimi.', p: {}, a: ['/instalace-sekacek/', 'Instalace sekačky'] },
       { i: 'gift', t: 'Sekačka jako dárek', d: 'Koupíte teď, instalaci domluvíme na jaro. Nebo darujte dárkový poukaz.', p: {}, a: ['/darkove-poukazy/', 'Dárkový poukaz'] }
@@ -1819,7 +1819,7 @@
     ] }
   };
   var NEEDS_BRANDS = { '/roborock/': 'vysavac', '/ecovacs-2/': 'vysavac', '/dreame-2/': 'vysavac', '/irobot/': 'vysavac', '/hobot/': 'vysavac',
-    '/bezdratova-sekacka-luba/': 'sekacka', '/dreame/': 'sekacka', '/ecovacs/': 'sekacka', '/gardena-bezdratova/': 'sekacka', '/roborock-2/': 'sekacka', '/segway-navimow/': 'sekacka', '/aiper/': 'bazen', '/ecovacs-4/': 'bazen', '/mammotion-2/': 'bazen' };
+    '/bezdratova-sekacka-luba/': 'sekacka', '/dreame/': 'sekacka', '/ecovacs/': 'sekacka', '/gardena-bezdratova/': 'sekacka', '/roborock-2/': 'sekacka', '/segway-navimow/': 'sekacka', '/bezdratove-roboticke-sekacky-terramow/': 'sekacka', '/aiper/': 'bazen', '/ecovacs-4/': 'bazen', '/mammotion-2/': 'bazen' };
   var NCOUNT = {}, NBASE = '';
   function needsUrl(type, sel) {
     var g = NEEDS[type], m = {}, base = NBASE || g.base;
@@ -1854,6 +1854,11 @@
       NEEDS[cur].items.forEach(function (n, ix) { var ks = Object.keys(n.p); if (ks.length && ks.every(function (k) { return cp[k] && n.p[k].every(function (v) { return cp[k].indexOf(String(v)) >= 0; }); })) sel.push(ix); });
       if (sel.some(function (ix) { return ix >= 4; })) sec.classList.add('rsn--all');
     }
+    /* 27. 12.: ve značkové kategorii nevykreslit dlaždici, jejíž hodnoty filtr kategorie vůbec nenabízí – vedla by na prázdný výpis */
+    function fits(n) {
+      var ks = Object.keys(n.p); if (!opt.base || !ks.length || !document.querySelector('#filters input[name="pv[]"]')) return true;
+      return ks.every(function (k) { return n.p[k].some(function (v) { return document.getElementById('pv[]' + v); }); });
+    }
     function draw() {
       sec.querySelector('.rsn__what').textContent = NEEDS[cur].what;
       [].forEach.call(sec.querySelectorAll('.rsn__tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.k === cur ? 'true' : 'false'); });
@@ -1861,7 +1866,7 @@
           var u = Object.keys(n.p).length ? needsUrl(cur, [ix]) + '#rsn' : (n.a ? n.a[0] : NEEDS[cur].base);
           return '<a class="rsn__c rsn__c--link" href="' + u + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + NI[n.i] + '</svg><span>' + n.t + '</span><b class="rsn__arr" aria-hidden="true">→</b></a>'; }).join('');
         res.innerHTML = ''; return; }
-      grid.innerHTML = NEEDS[cur].items.map(function (n, ix) { var on = sel.indexOf(ix) >= 0;
+      grid.innerHTML = NEEDS[cur].items.map(function (n, ix) { var on = sel.indexOf(ix) >= 0; if (!on && !fits(n)) return '';
         return '<button type="button" class="rsn__c" aria-pressed="' + on + '" data-i="' + ix + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + NI[n.i] + '</svg><span>' + n.t + '</span><i aria-hidden="true"></i></button>'; }).join('');
       result();
     }
@@ -2704,7 +2709,7 @@
     return '';
   }
   function udaje() {
-    if (!document.body.classList.contains('type-detail') || document.querySelector('.rs-fit') || !window.matchMedia('(max-width: 767px)').matches) return;
+    if (!document.body.classList.contains('type-detail') || document.querySelector('ul.rs-fit') || !window.matchMedia('(max-width: 767px)').matches) return;
     var h1 = document.querySelector('.p-detail-inner-header h1'); if (!h1) return;
     var items = [], plocha = parametr(/Velikost trávníku/i).replace(/\D/g, '');
     if (plocha) items.push(['Plocha podle výrobce', 'do ' + String(+plocha).replace(/\B(?=(\d{3})+$)/g, ' ') + ' m²']);
