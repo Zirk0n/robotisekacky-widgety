@@ -3,3 +3,9 @@ html body .rs-wrap{--brand:#86BB41;--brand-dark:#1b3f20;--line:#e6f0db;--bg:#f7f
 html body .rs-wrap .trust-ico .rs-ei{margin:0;color:#1b3f20;}
 html body .rs-wrap .trust-ico .rs-ei svg{width:28px;height:28px;}
 html body .rs-wrap .rk-info h2 .rs-ei{color:#1b3f20;margin-right:8px;}
+
+/* šipka u rozbalovacích řádků (servisy, časté otázky), ať je vidět, že jdou otevřít */
+html body .rs-wrap .rk-faq summary{position:relative;padding-right:36px!important;}
+.rk-faq summary::-webkit-details-marker{display:none;}
+.rk-faq summary::after{content:"";position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-7px;border-right:2px solid var(--brand-dark);border-bottom:2px solid var(--brand-dark);transform:rotate(45deg);transition:transform .15s;}
+.rk-faq details[open]>summary::after{transform:rotate(-135deg);margin-top:-2px;}
