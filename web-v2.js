@@ -305,7 +305,7 @@
     '.rs-pg-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}' +
     '.rs-pg-steps li{counter-increment:s;position:relative;padding:20px 18px 18px;border:1px solid ' + LINE + ';border-radius:20px;background:#fff}.rs-pg-steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:' + G + ';color:#fff;font-weight:800;margin:0 0 10px}' +
     '.rs-pg-steps strong{display:block;color:' + G + ';font-size:17px;margin:0 0 4px}.rs-pg-steps span{font-size:15px;color:#3d4a3d}' +
-    '.rs-pg-gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.rs-pg-gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}' +
+    '.rs-pg-gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.rs-pg-gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}.rs-pg-gal--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rs-pg-gal--3 img{aspect-ratio:4/3}.rs-pg-big--xl{font-size:30px!important;line-height:1.15}.rs-pg-split-f--jm{position:relative}.rs-pg-split-f--jm figcaption{position:absolute;left:14px;bottom:14px;margin:0;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.65);border-radius:14px;padding:8px 14px;font-size:13px;color:#2b3328}.rs-pg-split-f--jm figcaption strong{display:block;color:#1b3f20;font-size:15px}' +
     '.rs-pg-cta{padding:28px;border-radius:24px;background:linear-gradient(135deg,' + G + ',#4f8a2a);color:#fff;margin:0 0 18px}.rs-pg-cta h2,.rs-pg-cta p{color:#fff!important}' +
     '.rs-pg-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.rs-pg-table-w{overflow-x:auto;border:1px solid ' + LINE + ';border-radius:18px;background:#fff}' +
     '.rs-pg-table{width:100%;border-collapse:collapse;font-size:15.5px}.rs-pg-table th{background:#f2f7ec;color:' + G + ';text-align:left;padding:12px 16px;font-weight:800}.rs-pg-table td{padding:12px 16px;border-top:1px solid ' + LINE + '}.rs-pg-free{color:#2f7d1e;font-weight:800}' +
@@ -353,7 +353,7 @@
     '.rs-pg-small{font-size:13.5px;color:#6b7a69}.rs-pg-form{padding:24px;border:1px solid ' + LINE + ';border-radius:22px;background:#fff}' +
     '.rs-pg-firma{padding:22px 24px;border-radius:20px;background:#f6faf1;border:1px solid ' + LINE + '}.rs-pg-firma-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rs-pg-firma p{margin:0}' +
     '@media(max-width:991px){.rs-pg-hero{grid-template-columns:1fr;padding:22px}.rs-pg-hero-f--sm{justify-self:start;max-width:220px}.rs-pg-grid,.rs-pg-steps{grid-template-columns:1fr 1fr}.rs-pg-gal{grid-template-columns:repeat(3,1fr)}.rs-pg-hero h2{font-size:27px}}' +
-    '@media(max-width:560px){.rs-pg-grid,.rs-pg-steps,.rs-pg-firma-g{grid-template-columns:1fr}.rs-pg-gal{grid-template-columns:repeat(2,1fr)}.rs-pg-btn{flex:1 1 100%;justify-content:center}}' +
+    '@media(max-width:560px){.rs-pg-grid,.rs-pg-steps,.rs-pg-firma-g{grid-template-columns:1fr}.rs-pg-gal{grid-template-columns:repeat(2,1fr)}.rs-pg-btn{flex:1 1 100%;justify-content:center}.rs-pg-table{font-size:14px}.rs-pg-table th,.rs-pg-table td{padding:10px 9px}}' +
     /* archivní kategorie: odkaz na servis i pro starší roboty (místo zařazení služeb do archivu) */
     '.rs-arch-svc{margin:0 0 18px;padding:14px 18px;border:1px solid ' + LINE + ';border-radius:16px;background:#f6faf1;color:#2b3328;font-size:15.5px;line-height:1.55}.rs-arch-svc strong{color:' + G + '}.rs-arch-svc a{color:' + G + '!important;font-weight:700;text-decoration:underline;text-decoration-color:' + L + ';text-underline-offset:3px}' +
     /* okna Shoptetu (colorbox: „Přidáno do košíku“, hlídací pes, dotaz…) a hlavní tlačítko v našem vzhledu (18. 10.) */
@@ -1138,7 +1138,7 @@
       '<div class="rs-foot__pay"><b>Platby:</b>' +
       '<span class="rs-foot__logos"><img src="' + PAY + 'mceclip2.png" alt="Visa" loading="lazy"><img class="mc" src="' + PAY + 'mceclip1.png" alt="Mastercard" loading="lazy">' +
       '<img class="ap" src="' + PAY + 'mceclip5.png" alt="Apple Pay" loading="lazy"><img class="gp" src="' + PAY + 'mceclip6.png" alt="Google Pay" loading="lazy"></span>' +
-      '<span class="t">Převod s QR kódem</span><span class="t">Splátky a nákup na třetiny</span><span class="t">Platba u vás doma při instalaci</span>' +
+      '<span class="t">Převod na účet / QR kód</span><span class="t">Splátky a nákup na třetiny</span><span class="t">Platba u vás doma při instalaci</span>' +
       '<a href="/platby/" style="text-decoration:underline!important">Více o platbách</a><p class="rs-cw rs-cw--foot">Pozor! Půjčit si peníze stojí peníze.</p></div>';
     try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.celkem) return; var c = box.querySelector('.rs-foot__cnt'), i = box.querySelector('.rs-foot__stars i');
@@ -2182,7 +2182,7 @@
   function jakTab() {
     if (jakTab.on || !document.body.classList.contains('type-detail')) return; jakTab.on = 1;
     var JF = 'https://cdn.jsdelivr.net/gh/Zirk0n/robotisekacky-widgety@main/img/doprava/michael-nese-krabici-luba-';
-    var FOTO = '<figure class="rs-jak__f"><img src="' + JF + '800.jpg" srcset="' + JF + '800.jpg 800w, ' + JF + '1200.jpg 1200w" sizes="(max-width:991px) 92vw, 400px" alt="Michael nese krabici s robotickou sekačkou brankou na zahradu" width="800" height="597" loading="lazy"><figcaption>Ilustrační foto</figcaption></figure>';
+    var FOTO = '<figure class="rs-jak__f"><img src="' + JF + '800.jpg" srcset="' + JF + '800.jpg 800w, ' + JF + '1200.jpg 1200w" sizes="(max-width:991px) 92vw, 400px" alt="Michael nese krabici s robotickou sekačkou brankou na zahradu" width="800" height="597" loading="lazy"></figure>';
     var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     function seg() {
       var c = [].map.call(document.querySelectorAll('.breadcrumbs a, [class*="breadcrumb"] a'), function (a) { return a.textContent; }).join(' | ');
@@ -2798,7 +2798,7 @@
     var IC = { card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>', qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2"/>', split: '<path d="M4 7h16M4 12h10M4 17h6"/><path d="m17 14 3 3-3 3"/>', third: '<circle cx="12" cy="12" r="8"/><path d="M12 4v8l7 4"/>' };
     var b = document.createElement('div'); b.className = 'rs-paybox';
     b.innerHTML = '<div class="rs-paybox__logos"><img src="' + PAY + 'mceclip2.png" alt="Visa" loading="lazy"><img class="mc" src="' + PAY + 'mceclip1.png" alt="Mastercard" loading="lazy"><img src="' + PAY + 'mceclip5.png" alt="Apple Pay" loading="lazy"><img src="' + PAY + 'mceclip6.png" alt="Google Pay" loading="lazy"></div>' +
-      '<ul class="rs-paybox__g">' + it(IC.card, 'Kartou nebo mobilem', 'Visa, Mastercard, Apple Pay, Google Pay') + it(IC.qr, 'Převodem s QR kódem', 'nebo online převodem z vaší banky') +
+      '<ul class="rs-paybox__g">' + it(IC.card, 'Kartou nebo mobilem', 'Visa, Mastercard, Apple Pay, Google Pay') + it(IC.qr, 'Převodem na bankovní účet / QR kódem', 'QR kód načtete v bankovní aplikaci') +
       it(IC.split, 'Na splátky', 'Cofidis, ESSOX, Home Credit') + it(IC.third, 'Na třetiny', 'se Skip Pay') + '</ul>' +
       '<p class="rs-cw">Pozor! Půjčit si peníze stojí peníze.</p>' +
       '<p class="rs-paybox__f">Podrobnosti ke všem způsobům platby najdete na stránce <a href="/platby/">Platby</a>.</p>';
