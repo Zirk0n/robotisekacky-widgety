@@ -2902,8 +2902,7 @@
 
   // hodnocení starších modelů u nového modelu: kde = adresa nového, zdroje = stránky starších modelů, které už nějaké hodnocení mají
   var PREDCH = [
-    { kde: /^\/mammotion-luba-4-awd-/, novy: 'LUBA 4 AWD', stare: 'LUBA 3 AWD a LUBA 2 AWD', zdroje: ['/mammotion-luba-3-awd-1500/', '/roboticka-bezdratova-sekacka-mammotion-luba-2-awd-1000/', '/roboticka-bezdratova-sekacka-mammotion-luba-2-awd-10000/'] },
-    { kde: /^\/mammotion-luba-mini-2-awd-/, novy: 'LUBA mini 2 AWD', stare: 'LUBA mini AWD', zdroje: ['/mammotion-luba-mini-awd-lidar-1500/', '/mammotion-luba-mini-awd-1500/', '/mammotion-luba-mini-awd-800/'] }
+    { kde: /^\/mammotion-luba-4-awd-/, novy: 'LUBA 4 AWD', stare: 'LUBA 3 AWD a LUBA 2 AWD', zdroje: ['/mammotion-luba-3-awd-1500/', '/roboticka-bezdratova-sekacka-mammotion-luba-2-awd-1000/', '/roboticka-bezdratova-sekacka-mammotion-luba-2-awd-10000/'] }
   ];
   function predchozi() {
     if (!document.body.classList.contains('type-detail') || document.querySelector('.rs-predch') || !window.IntersectionObserver || !window.DOMParser) return;
