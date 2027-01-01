@@ -47,7 +47,7 @@ p{margin:.6rem 0}
 .glass-dark{background:rgba(@rgb(27,63,32),.78);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .glass-img{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .card-glass{background:var(--card-glass-bg);border:1px solid var(--card-glass-line);backdrop-filter:blur(var(--card-glass-blur));-webkit-backdrop-filter:blur(var(--card-glass-blur));box-shadow:var(--shadow);border-radius:12px}
-/*@jen zavlaha*/
+/*@jen zavlaha,bazen-v1*/
 
 @supports not ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
   .glass-light,.glass-img,.card-glass{background:#fff}
@@ -98,7 +98,7 @@ p{margin:.6rem 0}
 
 /*@jen sekacka,vysavac*/
 .c-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/*@jen bazen,zavlaha*/
+/*@jen bazen,zavlaha,bazen-v1*/
 .c-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
 /*@vsechny*/
 
@@ -128,7 +128,7 @@ p{margin:.6rem 0}
 
 /*@jen sekacka,vysavac*/
 .tips-card ol{margin:0}
-/*@jen bazen,zavlaha*/
+/*@jen bazen,zavlaha,bazen-v1*/
 .tips-card ul,.tips-card ol{margin:0;padding-left:18px}
 .tips-card li{margin:.35rem 0}
 /*@vsechny*/
@@ -188,7 +188,7 @@ p{margin:.6rem 0}
 .pack-card figure.glass-float{margin:0;position:relative;z-index:2}
 .pack-card figure.glass-float .frame{border-radius:14px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.6);aspect-ratio:16/9;background:#fff}
 
-/*@jen sekacka,bazen,zavlaha*/
+/*@jen sekacka,bazen,zavlaha,bazen-v1*/
 .pack-card figure.glass-float .frame img{object-fit:cover!important;width:100%;height:100%;display:block}
 /*@jen vysavac*/
 .pack-card figure.glass-float .frame img{object-fit:cover!important;width:100%;height:100%}
@@ -280,7 +280,7 @@ p{margin:.6rem 0}
 .trust-tiles .trust-ico img{width:36px;height:36px;object-fit:contain;display:block}
 .trust-tiles .trust-title{grid-area:title;margin:0}
 
-/*@jen sekacka,bazen,zavlaha*/
+/*@jen sekacka,bazen,zavlaha,bazen-v1*/
 .trust-tiles .trust-kicker{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:2px;color:@barva(#29422d)}
 /*@jen vysavac*/
 .trust-tiles .trust-kicker{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:none;opacity:.8;margin-bottom:2px;color:#29422d}
@@ -291,7 +291,7 @@ p{margin:.6rem 0}
 .trust-tiles .trust-copy{grid-area:body;margin:0;font-size:.96rem;line-height:1.55;color:@barva(#3d4a3d);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:3}
 .trust-tiles .trust-note{grid-area:note;margin:0;font-size:.9rem;line-height:1.45;opacity:.9;padding-top:8px;border-top:1px solid rgba(@rgb(230,240,219),.6);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2}
 
-/*@jen sekacka,bazen,zavlaha*/
+/*@jen sekacka,bazen,zavlaha,bazen-v1*/
 .trust-tiles .trust-badge{position:absolute;top:10px;right:10px;background:@barva(#eaf6dd);color:var(--brand-dark);font-weight:800;font-size:.78rem;padding:8px 13px;border-radius:999px;letter-spacing:.02em;line-height:1;text-transform:uppercase;z-index:2}
 /*@jen vysavac*/
 .trust-tiles .trust-badge{position:absolute;top:10px;right:10px;background:#eaf6dd;color:var(--brand-dark);font-weight:800;font-size:.78rem;padding:8px 13px;border-radius:999px;letter-spacing:.02em;line-height:1;text-transform:none;z-index:2}
@@ -315,7 +315,7 @@ p{margin:.6rem 0}
 /*@jen vysavac*/
 /* ===== v2 (pilot 2104) ===== */
 
-/*@vsechny*/
+/*@jen sekacka,vysavac,bazen,zavlaha*/
 .qt-wrap{margin:20px 0 26px}
 .qt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 
@@ -323,7 +323,7 @@ p{margin:.6rem 0}
 .qt-tile{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(@rgb(236,245,229),.72));border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px rgba(@rgb(47,74,42),.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none!important;color:@barva(#1f2d1c)!important;transition:transform .25s ease,box-shadow .25s ease}
 /*@jen vysavac*/
 .qt-tile{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #e6e8e3;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px rgba(47,74,42,.10);text-decoration:none!important;color:#1f2d1c!important;transition:transform .25s ease,box-shadow .25s ease}
-/*@vsechny*/
+/*@jen sekacka,vysavac,bazen,zavlaha*/
 
 .qt-tile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(@rgb(106,165,58),.55),rgba(255,255,255,0) 45%,rgba(@rgb(106,165,58),.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .25s}
 .qt-tile:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 16px 36px rgba(@rgb(47,74,42),.18)}
@@ -333,7 +333,7 @@ p{margin:.6rem 0}
 .qt-img{display:block;aspect-ratio:4/3;background:radial-gradient(circle at 50% 58%,#dcebcf 0,#eef6e8 38%,rgba(255,255,255,0) 68%)}
 /*@jen vysavac*/
 .qt-img{display:block;aspect-ratio:4/3;background:#f5f4f0}
-/*@vsechny*/
+/*@jen sekacka,vysavac,bazen,zavlaha*/
 
 .qt-img img{width:100%;height:100%;object-fit:contain;padding:12%;box-sizing:border-box;mix-blend-mode:multiply;transition:transform .4s ease}
 .qt-tile:hover .qt-img img{transform:scale(1.07) translateY(-2px)}
@@ -350,7 +350,7 @@ p{margin:.6rem 0}
 .qt-big .qt-img{flex:1;aspect-ratio:auto;min-height:0;background:radial-gradient(circle at 50% 60%,#cfe6bb 0,#e6f2dc 40%,rgba(255,255,255,0) 72%)}
 /*@jen vysavac*/
 .qt-big .qt-img{flex:1;aspect-ratio:auto;min-height:0;background:#f5f4f0}
-/*@vsechny*/
+/*@jen sekacka,vysavac,bazen,zavlaha*/
 
 .qt-big .qt-img img{padding:6% 10% 0}
 .qt-big .qt-stat{font-size:15px;padding:7px 14px;top:16px;left:16px}
@@ -443,7 +443,7 @@ p{margin:.6rem 0}
 .rs-svc-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:@barva(#4f8a2a);background:@barva(#e8f3dc);padding:4px 10px;border-radius:999px;margin-bottom:10px}
 /*@jen vysavac*/
 .rs-svc-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:none;color:#4f8a2a;background:#e8f3dc;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-/*@vsechny*/
+/*@jen sekacka,vysavac,bazen,zavlaha*/
 
 .rs-svc-t h3{margin:0 0 10px;color:var(--brand-dark);font-size:1.4rem;line-height:1.2}
 .rs-svc-lead{margin:0 0 12px;line-height:1.6;color:@barva(#2c3a2a)}

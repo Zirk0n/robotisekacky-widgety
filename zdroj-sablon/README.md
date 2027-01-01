@@ -1,13 +1,15 @@
 # Zdroj šablon popisů produktů
 
-Soubory `widget-sekacka-v2`, `widget-vysavac-v2`, `widget-bazen-v2` a `widget-zavlaha-v2` (`.css` i `.js`) v kořeni repozitáře se neupravují ručně. Sestavují se z této složky a stránky produktů je dál načítají pod stejnými názvy z větve `main`.
+Soubory `widget-sekacka-v2`, `widget-vysavac-v2`, `widget-bazen-v2` a `widget-zavlaha-v2` (`.css` i `.js`) a starší `widget-bazen.css` v kořeni repozitáře se neupravují ručně. Sestavují se z této složky a stránky produktů je dál načítají pod stejnými názvy z větve `main`.
 
 | Soubor | K čemu je |
 | --- | --- |
 | `sablona-v2.css` | společný zdroj stylů všech čtyř šablon |
 | `sablona-v2.js` | společný zdroj skriptu všech čtyř šablon |
 | `barvy.json` | barvy palet (zelená pro sekačky a vysavače, modrá pro bazény a závlahu) |
-| `sestavit.mjs` | sestaví z toho osm souborů v kořeni repozitáře |
+| `sestavit.mjs` | sestaví z toho devět souborů v kořeni repozitáře |
+
+Jména šablon ve značkách: `sekacka`, `vysavac`, `bazen`, `zavlaha` a `bazen-v1`. Poslední je starší šablona bazénů (`widget-bazen.css`), kterou načítají dříve založené produkty. Obsahuje jen část pravidel, proto jsou novější pravidla v bloku `/*@jen sekacka,vysavac,bazen,zavlaha*/`. Starší skript `widget-bazen.js` se nesestavuje, upravuje se zvlášť.
 
 ## Jak se upravuje
 
@@ -29,12 +31,12 @@ Jmen může být víc (`/*@jen bazen,zavlaha*/`). Když se má existující spol
 "#1b3f20": { "zelena": "#1b3f20", "modra": "#0C4A6E" }
 ```
 
-Změna barvy u bazénů je tedy změna hodnoty `modra` na jednom řádku. Modrou paletu sdílí bazény se závlahou. Má-li se barva změnit jen u jedné z nich, použijte blok `/*@jen …*/`, nebo v `barvy.json` přidejte šabloně vlastní paletu (`palety`) a doplňte její hodnotu ke každé barvě.
+Změna barvy u bazénů je tedy změna hodnoty `modra` na jednom řádku. Modrou paletu sdílí bazény (nová i starší šablona) se závlahou. Má-li se barva změnit jen u jedné z nich, použijte blok `/*@jen …*/`, nebo v `barvy.json` přidejte šabloně vlastní paletu (`palety`) a doplňte její hodnotu ke každé barvě.
 
 ## Sestavení a nasazení
 
 ```bash
-node zdroj-sablon/sestavit.mjs             # zapíše widget-*-v2.css a .js
+node zdroj-sablon/sestavit.mjs             # zapíše widget-*-v2.css, .js a widget-bazen.css
 node zdroj-sablon/sestavit.mjs --kontrola  # jen ověří, že soubory odpovídají zdroji
 ```
 

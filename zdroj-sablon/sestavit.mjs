@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sestaví šablony popisů produktů (widget-<název>-v2.css a .js) ze společného zdroje.
+// Sestaví šablony popisů produktů (widget-<název>-v2.css a .js, widget-bazen.css) ze společného zdroje.
 // Použití: node zdroj-sablon/sestavit.mjs            zapíše soubory do kořene repozitáře
 //          node zdroj-sablon/sestavit.mjs --kontrola  nic nezapisuje, jen porovná se soubory v repozitáři
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -8,8 +8,15 @@ import { fileURLToPath } from 'node:url';
 
 const TADY = dirname(fileURLToPath(import.meta.url));
 const KOREN = join(TADY, '..');
-const SABLONY = ['sekacka', 'vysavac', 'bazen', 'zavlaha'];
-const ZDROJE = [['sablona-v2.css', 'css'], ['sablona-v2.js', 'js']];
+// Název šablony ve značkách zdroje -> soubor v kořeni repozitáře (bez přípony).
+const SOUBOR = {
+  sekacka: 'widget-sekacka-v2', vysavac: 'widget-vysavac-v2', bazen: 'widget-bazen-v2', zavlaha: 'widget-zavlaha-v2',
+  'bazen-v1': 'widget-bazen', // starší šablona bazénů, jen styly
+};
+const ZDROJE = [
+  ['sablona-v2.css', 'css', ['sekacka', 'vysavac', 'bazen', 'zavlaha', 'bazen-v1']],
+  ['sablona-v2.js', 'js', ['sekacka', 'vysavac', 'bazen', 'zavlaha']],
+];
 const ZNACKA = /(?:\n|^)\/\*@(vsechny|jen [a-z0-9,-]+)\*\/\n/gm;
 const BARVA = /@barva\((#[0-9a-fA-F]{3,8}(?:\|\d+)?)\)|@rgb\((\d+,\d+,\d+(?:\|\d+)?)\)/g;
 const { palety, barvy } = JSON.parse(readFileSync(join(TADY, 'barvy.json'), 'utf8'));
@@ -23,7 +30,7 @@ function obarvi(text, sablona, soubor) {
   });
 }
 
-function sestav(zdroj, soubor) {
+function sestav(zdroj, soubor, SABLONY) {
   const vystup = Object.fromEntries(SABLONY.map(s => [s, '']));
   let pro = SABLONY, od = 0, m;
   const pridej = text => { for (const s of pro) vystup[s] += text; };
@@ -45,14 +52,15 @@ function sestav(zdroj, soubor) {
 
 const kontrola = process.argv.includes('--kontrola');
 let rozdilu = 0, zapsano = 0;
-for (const [soubor, pripona] of ZDROJE) {
-  const vystup = sestav(readFileSync(join(TADY, soubor), 'utf8'), soubor);
-  for (const s of SABLONY) {
-    const cil = join(KOREN, `widget-${s}-v2.${pripona}`);
+for (const [soubor, pripona, sablony] of ZDROJE) {
+  const vystup = sestav(readFileSync(join(TADY, soubor), 'utf8'), soubor, sablony);
+  for (const s of sablony) {
+    const jmeno = `${SOUBOR[s]}.${pripona}`;
+    const cil = join(KOREN, jmeno);
     const stary = existsSync(cil) ? readFileSync(cil, 'utf8') : null;
     if (stary === vystup[s]) continue;
-    if (kontrola) { rozdilu++; console.log(`LIŠÍ SE: widget-${s}-v2.${pripona}`); }
-    else { writeFileSync(cil, vystup[s]); zapsano++; console.log(`zapsáno: widget-${s}-v2.${pripona}`); }
+    if (kontrola) { rozdilu++; console.log(`LIŠÍ SE: ${jmeno}`); }
+    else { writeFileSync(cil, vystup[s]); zapsano++; console.log(`zapsáno: ${jmeno}`); }
   }
 }
 if (kontrola) { console.log(rozdilu ? `Rozdílů: ${rozdilu}` : 'Vše se shoduje se zdrojem.'); process.exit(rozdilu ? 1 : 0); }
