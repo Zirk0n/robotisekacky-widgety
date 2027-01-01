@@ -10,12 +10,33 @@ const OUT = process.argv[2] || 'data/recenze.json';
 const BASE = 'https://www.robotisekacky.cz/hodnoceni-obchodu/';
 const MAX_PAGES = +(process.env.MAX_PAGES || 60), PICK = 10;
 const dec = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+// Záložní cesta (1. 1. 2027): Shoptet stroje GitHubu občas odmítá (HTTP 403). Když přímé stažení neprojde,
+// přečte stránku náš n8n (workflow „Web – čtení stránek e-shopu pro sběr“). Jeho adresa je v tajné hodnotě
+// SBER_ZALOHA_URL v GitHub Actions a nikam se nevypisuje. SBER_JEN_ZALOHA=1 přímé stažení přeskočí (zkouška).
+const ZALOHA = process.env.SBER_ZALOHA_URL || '';
+let presZalohu = !!process.env.SBER_JEN_ZALOHA && !!ZALOHA;
+async function stranka(n) {
+  if (!presZalohu) {
+    try {
+      const r = await fetch(n === 1 ? BASE : `${BASE}strana-${n}/`, { headers: { 'user-agent': 'robotisekacky-recenze-widget/1.0 (+info@robotisekacky.cz)' } });
+      if (r.ok) return await r.text();
+      if (!ZALOHA || (r.status !== 403 && r.status !== 429 && r.status < 500)) return null;
+      console.log(`strana ${n}: přímé stažení odmítnuto (HTTP ${r.status}), dál záložní cestou`);
+    } catch (e) {
+      if (!ZALOHA) return null;
+      console.log(`strana ${n}: přímé stažení selhalo, dál záložní cestou`);
+    }
+    presZalohu = true;
+  }
+  try {
+    const r = await fetch(`${ZALOHA}?co=recenze&strana=${n}`);
+    return r.ok ? await r.text() : null;
+  } catch (e) { return null; }
+}
 const all = []; let total = null, avg = null;
 for (let n = 1; n <= MAX_PAGES; n++) {
-  const url = n === 1 ? BASE : `${BASE}strana-${n}/`;
-  const r = await fetch(url, { headers: { 'user-agent': 'robotisekacky-recenze-widget/1.0 (+info@robotisekacky.cz)' } });
-  if (!r.ok) break;
-  const h = await r.text();
+  const h = await stranka(n);
+  if (h === null) break;
   if (n === 1) {
     const m = h.match(/(\d+)\s*hodnocení/); if (m) total = +m[1];
     const a = h.match(/(\d[,.]\d)\s*<\/?[^>]*>?\s*Průměrné hodnocení|Průměrné hodnocení obchodu je (\d[,.]\d)/); if (a) avg = (a[1] || a[2]).replace(',', '.');
@@ -49,4 +70,4 @@ if (all.length < 20 || picked.length < 5) { console.error(`sběr neúplný (sta�
 const out = { aktualizovano: new Date().toISOString().slice(0, 10), celkem: total || all.length, prumer: avg || '5.0', zdroj: BASE, recenze: picked };
 fs.mkdirSync(OUT.replace(/[^/]+$/, '') || '.', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
-console.log(`staženo ${all.length}, vybráno ${picked.length}, celkem ${out.celkem}, průměr ${out.prumer}`);
+console.log(`staženo ${all.length}, vybráno ${picked.length}, celkem ${out.celkem}, průměr ${out.prumer}, cesta: ${presZalohu ? 'záložní (n8n)' : 'přímo'}`);

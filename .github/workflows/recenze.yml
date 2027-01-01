@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: '20'
       - run: node scripts/recenze-sber.mjs data/recenze.json
+        env:
+          SBER_ZALOHA_URL: ${{ secrets.SBER_ZALOHA_URL }}
       - name: Commit, pokud se výběr změnil
         run: |
           git config user.name "recenze-bot"
