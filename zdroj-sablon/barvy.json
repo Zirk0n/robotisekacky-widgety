@@ -1,0 +1,170 @@
+{
+ "palety": {
+  "sekacka": "zelena",
+  "vysavac": "zelena",
+  "bazen": "modra",
+  "zavlaha": "modra"
+ },
+ "barvy": {
+  "#86BB41": {
+   "zelena": "#86BB41",
+   "modra": "#0EA5E9"
+  },
+  "#1b3f20": {
+   "zelena": "#1b3f20",
+   "modra": "#0C4A6E"
+  },
+  "#132a13": {
+   "zelena": "#132a13",
+   "modra": "#082F49"
+  },
+  "#f7faf5": {
+   "zelena": "#f7faf5",
+   "modra": "#F0F9FF"
+  },
+  "#e6f0db": {
+   "zelena": "#e6f0db",
+   "modra": "#BAE6FD"
+  },
+  "134,187,65": {
+   "zelena": "134,187,65",
+   "modra": "14,165,233"
+  },
+  "27,63,32": {
+   "zelena": "27,63,32",
+   "modra": "12,74,110"
+  },
+  "#f2f8ea": {
+   "zelena": "#f2f8ea",
+   "modra": "#E0F2FE"
+  },
+  "#eef3e6": {
+   "zelena": "#eef3e6",
+   "modra": "#E0F2FE"
+  },
+  "#fafcf6": {
+   "zelena": "#fafcf6",
+   "modra": "#F0F9FF"
+  },
+  "#eaf6dd": {
+   "zelena": "#eaf6dd",
+   "modra": "#DBEAFE"
+  },
+  "#244a29": {
+   "zelena": "#244a29",
+   "modra": "#1E3A5F"
+  },
+  "#3d4a3d": {
+   "zelena": "#3d4a3d",
+   "modra": "#334155"
+  },
+  "#283528": {
+   "zelena": "#283528",
+   "modra": "#1E3A5F"
+  },
+  "#223322": {
+   "zelena": "#223322",
+   "modra": "#164E63"
+  },
+  "230,240,219": {
+   "zelena": "230,240,219",
+   "modra": "186,230,253"
+  },
+  "#29422d": {
+   "zelena": "#29422d",
+   "modra": "#1E3A5F"
+  },
+  "236,245,229": {
+   "zelena": "236,245,229",
+   "modra": "224,242,254"
+  },
+  "47,74,42": {
+   "zelena": "47,74,42",
+   "modra": "8,47,73"
+  },
+  "#1f2d1c": {
+   "zelena": "#1f2d1c",
+   "modra": "#0B2A3C"
+  },
+  "106,165,58": {
+   "zelena": "106,165,58",
+   "modra": "14,165,233"
+  },
+  "#4f8a2a": {
+   "zelena": "#4f8a2a",
+   "modra": "#0369A1"
+  },
+  "79,138,42": {
+   "zelena": "79,138,42",
+   "modra": "3,105,161"
+  },
+  "#4b5d47": {
+   "zelena": "#4b5d47",
+   "modra": "#45596A"
+  },
+  "214,235,196": {
+   "zelena": "214,235,196",
+   "modra": "186,230,253"
+  },
+  "#5a6b56": {
+   "zelena": "#5a6b56",
+   "modra": "#4A6475"
+  },
+  "#dcebcd": {
+   "zelena": "#dcebcd",
+   "modra": "#BAE6FD"
+  },
+  "#3d4a3d|2": {
+   "zelena": "#3d4a3d",
+   "modra": "#1E3A4C"
+  },
+  "#e6efdc": {
+   "zelena": "#e6efdc",
+   "modra": "#D6EEFB"
+  },
+  "#2c3a2a": {
+   "zelena": "#2c3a2a",
+   "modra": "#0B2A3C"
+  },
+  "#b9d69f": {
+   "zelena": "#b9d69f",
+   "modra": "#7DD3FC"
+  },
+  "#e3eed8": {
+   "zelena": "#e3eed8",
+   "modra": "#BAE6FD"
+  },
+  "#f6fbf1": {
+   "zelena": "#f6fbf1",
+   "modra": "#F0F9FF"
+  },
+  "#3f7f1f": {
+   "zelena": "#3f7f1f",
+   "modra": "#0369A1"
+  },
+  "#e8f3dc": {
+   "zelena": "#e8f3dc",
+   "modra": "#DFF1FC"
+  },
+  "#eef6e6": {
+   "zelena": "#eef6e6",
+   "modra": "#E0F2FE"
+  },
+  "241,247,236": {
+   "zelena": "241,247,236",
+   "modra": "240,249,255"
+  },
+  "#f4f9ef": {
+   "zelena": "#f4f9ef",
+   "modra": "#F0F9FF"
+  },
+  "#eef4e8": {
+   "zelena": "#eef4e8",
+   "modra": "#E6F4FC"
+  },
+  "#7a8a74": {
+   "zelena": "#7a8a74",
+   "modra": "#64808F"
+  }
+ }
+}

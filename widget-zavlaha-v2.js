@@ -1,3 +1,4 @@
+/* Generováno ze zdroj-sablon/sablona-v2.js. Neupravujte ručně, změny patří do zdroje (postup: zdroj-sablon/README.md). */
 /* robotisekacky.cz – šablona zavlažování v2 (11. 11. 2026, vzhled podle bazénů v2). Nenačítat spolu s widget-bazen.js. */
 if(window.__rsZavlahaV2){}else{window.__rsZavlahaV2=1;
 (function(){if(!document.querySelector('link[href*="widget-zavlaha-v2.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/Zirk0n/robotisekacky-widgety@main/widget-zavlaha-v2.css';document.head.appendChild(l);}})();

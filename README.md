@@ -20,3 +20,7 @@ Pokud editor nebo prohlížeč externí soubory blokuje, vložte celý obsah sou
 ```bash
 node build-inline-widget.mjs
 ```
+
+## Šablony popisů produktů (v2)
+
+Soubory `widget-sekacka-v2`, `widget-vysavac-v2`, `widget-bazen-v2` a `widget-zavlaha-v2` (`.css` i `.js`) se sestavují ze složky `zdroj-sablon/`. Neupravujte je ručně, postup je v `zdroj-sablon/README.md`.

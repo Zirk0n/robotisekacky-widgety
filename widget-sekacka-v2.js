@@ -1,3 +1,4 @@
+/* Generováno ze zdroj-sablon/sablona-v2.js. Neupravujte ručně, změny patří do zdroje (postup: zdroj-sablon/README.md). */
 /* robotisekacky.cz – šablona robotických sekaček v2 (12. 10. 2026). Nenačítat spolu s widget-sekacka.js. */
 if(window.__rsSekackaV2){}else{window.__rsSekackaV2=1;
 (function(){if(!document.querySelector('link[href*="widget-sekacka-v2.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/Zirk0n/robotisekacky-widgety@main/widget-sekacka-v2.css';document.head.appendChild(l);}})();
