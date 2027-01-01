@@ -2457,11 +2457,13 @@
       pan.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('button'); if (!t) return; inp.value = t.textContent; pan.hidden = true; try { inp.dispatchEvent(new Event('keyup', { bubbles: true })); if (window.jQuery) jQuery(inp).trigger('keyup'); } catch (er) {} inp.focus(); });
     }
     /* sbalení do lupy při scrollu dolů (s hysterezí; na desktopu dorovnat skok sticky hlavičky) */
-    var min = false;
+    var min = false, plna = 0, mala = 0;
+    function zmer() { if (!min && window.pageYOffset < 12) plna = h.offsetHeight; }
+    [400, 1500].forEach(function (t) { setTimeout(zmer, t); });
     function set(v) { if (v === min) return; var b = h.offsetHeight; min = v; root.classList.toggle('rs-hs-min', v); if (!v) root.classList.remove('rs-hs-open');
       if (headSearch.rz) headSearch.rz(); /* Shoptet přepočítá položky menu (co se nevejde → Více) */
       if (getComputedStyle(h).position === 'sticky') { var d = h.offsetHeight - b; if (d && window.pageYOffset > 0) window.scrollBy(0, d); } }
-    window.addEventListener('scroll', function () { var y = window.pageYOffset, desk = window.matchMedia('(min-width: 992px)').matches; if (desk) { if (min) set(false); return; } if (!min && y > 160) set(true); else if (min && y < 12) set(false); if (min && root.classList.contains('rs-hs-open') && document.activeElement !== inp && y > 160 && Math.abs(y - (set.y || y)) > 250) root.classList.remove('rs-hs-open'); }, { passive: true });
+    window.addEventListener('scroll', function () { var y = window.pageYOffset, desk = window.matchMedia('(min-width: 992px)').matches; if (desk) { if (min) set(false); return; } if (y < 12) zmer(); else if (min && !mala) mala = h.offsetHeight; var nahoru = plna && mala ? Math.max(12, plna - mala) : 12; if (!min && y > Math.max(160, nahoru + 24)) set(true); else if (min && y < nahoru) set(false); if (min && root.classList.contains('rs-hs-open') && document.activeElement !== inp && y > 160 && Math.abs(y - (set.y || y)) > 250) root.classList.remove('rs-hs-open'); }, { passive: true });
     if (lupa) lupa.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); root.classList.add('rs-hs-open'); set.y = window.pageYOffset; setTimeout(function () { if (inp) inp.focus(); }, 30); }, true);
     root.classList.add('rs-hs-on');
     /* menu Shoptetu skrývá položky, které se „nevejdou“ (spočteno před naším rozvržením) → nechat přepočítat */
