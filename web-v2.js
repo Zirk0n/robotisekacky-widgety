@@ -957,28 +957,6 @@
     '.search-window .search-whisperer a,.search-window .search-whisperer .p-name{color:var(--rs-g)!important;font-size:15px!important}';
   function css() { if (document.getElementById('rs-web2-css')) return; /* vkládat i když jsou styly v hlavičce (web-global.css): pořadí kaskády – doplňky Shoptetu (sticky header, dlaždice) načítají CSS až v <body> a jinak by naše pravidla přebily */ var s = document.createElement('style'); s.id = 'rs-web2-css'; s.textContent = CSS + CSS_MOB + CSS_REC + CSS_TB + CSS_UI + CSS_SEARCH + CSS_NAV + CSS_K + CSS_404 + CSS_ZZ; document.head.appendChild(s); }
 
-  /* 25. 11. 2026 (Michael): vánoční lišta „Doručení do Vánoc“ pod kontaktní lištou, všude kromě objednávky.
-     Do 20. 12. 23:59 (pak Michael v neděli pošle objednávky dodavatelům, ti odešlou 21. 12., PPL/DPD doručí do Vánoc).
-     Po datu se sama skryje. Ikona SVG (emoji jen v textu, ne jako ikona). */
-  function xmasBar() {
-    if (document.querySelector('.rs-xmas') || document.body.classList.contains('ordering-process') && !document.body.classList.contains('in-kosik')) return;
-    var now = new Date(), end = new Date('2026-12-20T23:59:59+01:00'), start = new Date('2026-11-25T00:00:00+01:00');
-    if (/[?&]rsxmas=1/.test(location.search)) now = start; /* náhled */
-    if (now < start || now > end) return;
-    var tb = document.querySelector('.rs-topbar'); if (!tb) return;
-    if (!document.getElementById('rs-xmas-css')) { var st = document.createElement('style'); st.id = 'rs-xmas-css'; st.textContent =
-      '.rs-xmas{background:#fbf3e4;color:#3d2a12;border-bottom:1px solid #ecdcbc;font-size:14px;line-height:1.35}' +
-      '.rs-xmas__in{max-width:1400px;margin:0 auto;padding:7px 16px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center}' +
-      '.rs-xmas svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#b4382a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-      '.rs-xmas b{color:#8c2a1f}.rs-xmas a{color:#3d2a12!important;font-weight:700;text-decoration:underline!important;text-underline-offset:2px;white-space:nowrap}' +
-      '.rs-xmas__dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#35c126;box-shadow:0 0 0 0 rgba(53,193,38,.55),0 0 8px rgba(53,193,38,.9);animation:rsXd 1.8s ease-out infinite}@keyframes rsXd{0%{box-shadow:0 0 0 0 rgba(53,193,38,.55),0 0 8px rgba(53,193,38,.9)}70%,100%{box-shadow:0 0 0 9px rgba(53,193,38,0),0 0 8px rgba(53,193,38,.9)}}@media(prefers-reduced-motion:reduce){.rs-xmas__dot{animation:none}}' +
-      '@media(max-width:600px){.rs-xmas{font-size:13px}.rs-xmas__in{padding:6px 12px;gap:7px}.rs-xmas .rs-xmas__more,.rs-xmas .rs-xmas__d{display:none}}';
-      document.head.appendChild(st); }
-    var d = document.createElement('div'); d.className = 'rs-xmas'; d.setAttribute('role', 'note');
-    d.innerHTML = '<div class="rs-xmas__in"><i class="rs-xmas__dot" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>' +
-      '<span><b>Doručení do Vánoc:</b> <span class="rs-xmas__d">zboží skladem </span>objednejte do <b><span class="rs-xmas__d">neděle </span>20.&nbsp;12.</b><span class="rs-xmas__more"> – odešleme v pondělí 21.&nbsp;12. přes PPL nebo DPD</span></span></div>';
-    tb.parentNode.insertBefore(d, tb.nextSibling);
-  }
   function topbar() {
     var h = document.getElementById('header'); if (!h || document.querySelector('.rs-topbar')) return;
     var d = document.createElement('div'); d.className = 'rs-topbar'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Kontakt');
@@ -1141,7 +1119,7 @@
       '<img class="ap" src="' + PAY + 'mceclip5.png" alt="Apple Pay" loading="lazy"><img class="gp" src="' + PAY + 'mceclip6.png" alt="Google Pay" loading="lazy"></span>' +
       '<span class="t">Převod na účet / QR kód</span><span class="t">Splátky a nákup na třetiny</span><span class="t">Platba u vás doma při instalaci</span>' +
       '<a href="/platby/" style="text-decoration:underline!important">Více o platbách</a><p class="rs-cw rs-cw--foot">Pozor! Půjčit si peníze stojí peníze.</p></div>';
-    try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) {
+    try { revData().then(function (d) {
       if (!d || !d.celkem) return; var c = box.querySelector('.rs-foot__cnt'), i = box.querySelector('.rs-foot__stars i');
       if (c) c.textContent = d.celkem + ' ověřených hodnocení'; if (i && d.prumer) i.textContent = String(d.prumer).replace('.', ',') + ' z 5';
     }).catch(function () {}); } catch (e) {}
@@ -1156,7 +1134,7 @@
     var items = [].filter.call(document.querySelectorAll('.benefitBanner__item'), function (i) { return /recenz|hodnocen/i.test(i.textContent) && !i.dataset.rsCnt; });
     if (!items.length) return;
     items.forEach(function (i) { i.dataset.rsCnt = 1; });
-    try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) {
+    try { revData().then(function (d) {
       if (!d || !d.celkem) return;
       items.forEach(function (it) {
         var w = document.createTreeWalker(it, NodeFilter.SHOW_TEXT), n;
@@ -1193,7 +1171,7 @@
       var i = 0, timer = null;
       function per() { return window.innerWidth < 768 ? 1 : (window.innerWidth < 992 ? 2 : 3); }
       function max() { return Math.max(0, cards.length - per()); }
-      function buildDots() { if (!dots) return; dots.innerHTML = ''; for (var d = 0; d <= max(); d++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Recenze ' + (d + 1)); b.className = 'rs-review-dot' + (d === i ? ' is-active' : ''); (function (n) { b.addEventListener('click', function () { go(n, true); }); })(d); dots.appendChild(b); } }
+      function buildDots() { if (!dots) return; dots.innerHTML = ''; for (var d = 0, dm = max(); d <= dm; d++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Recenze ' + (d + 1)); b.className = 'rs-review-dot' + (d === i ? ' is-active' : ''); (function (n) { b.addEventListener('click', function () { go(n, true); }); })(d); dots.appendChild(b); } }
       function render() { if (i > max()) i = max(); track.style.transform = 'translateX(' + (-(cards[i] ? cards[i].offsetLeft : 0)) + 'px)'; if (dots) [].forEach.call(dots.children, function (dot, n) { dot.classList.toggle('is-active', n === i); }); }
       function go(n, manual) { i = (n < 0 ? max() : (n > max() ? 0 : n)); render(); if (manual) restart(); }
       function restart() { if (timer) clearInterval(timer); timer = setInterval(function () { go(i + 1, false); }, 5200); }
@@ -1203,7 +1181,7 @@
       buildDots(); render(); restart();
     });
     var cnt = [].filter.call(document.querySelectorAll('[data-rs-review-count]'), function (e) { return !e.dataset.rsDone; });
-    if (cnt.length) { cnt.forEach(function (e) { e.dataset.rsDone = 1; }); try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) { if (d && d.celkem) cnt.forEach(function (e) { e.textContent = String(d.celkem); }); }).catch(function () {}); } catch (e) {} }
+    if (cnt.length) { cnt.forEach(function (e) { e.dataset.rsDone = 1; }); try { revData().then(function (d) { if (d && d.celkem) cnt.forEach(function (e) { e.textContent = String(d.celkem); }); }).catch(function () {}); } catch (e) {} }
   }
   // košík (18. 10., Michael: zvýšit upsell, ale nezabrat celou obrazovku): související produkty se rozbalí samy
   // jako jeden vodorovný pás karet; nedostupné na konec. Jen při max. 3 položkách v košíku.
@@ -1255,7 +1233,7 @@
   function sealRating() {
     var a = document.querySelector('#header .heureka-header-seal'); if (!a || a.querySelector('.rs-seal')) return;
     var t = document.createElement('span'); t.className = 'rs-seal'; t.innerHTML = '<b>5,0 <i>★★★★★</i></b><span>400 hodnocení</span>'; a.appendChild(t); try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-    try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (d) {
+    try { revData().then(function (d) {
       if (d && d.celkem) { t.querySelector('span').textContent = d.celkem + ' hodnocení'; if (d.prumer) t.querySelector('b').firstChild.nodeValue = String(d.prumer).replace('.', ',') + ' '; }
     }).catch(function () {}); } catch (e) {}
   }
@@ -1519,7 +1497,7 @@
       }, 1500);
       return; }
     if (ok) fill();
-    function fill() { try { fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).then(function (j) { if (j && j.celkem) [].forEach.call(document.querySelectorAll('[data-rs-usp-cnt]'), function (e) { e.textContent = String(j.celkem); }); }).catch(function () {}); } catch (e) {} }
+    function fill() { try { revData().then(function (j) { if (j && j.celkem) [].forEach.call(document.querySelectorAll('[data-rs-usp-cnt]'), function (e) { e.textContent = String(j.celkem); }); }).catch(function () {}); } catch (e) {} }
   }
 
   /* Leadhub vkládá upoutávku pop-upu dynamicky (třídy s hashem, inline styly) → označit ji třídou rs-lh a držet pod hlavičkou */
@@ -2304,7 +2282,7 @@
     t.classList.toggle('rs-revtile--row', tw >= 520); t.classList.toggle('rs-revtile--narrow', tw >= 520 && tw < 760); t.classList.toggle('rs-revtile--mini', tw < 520);
   }
   var REV_DATA = null;
-  function revData() { if (!REV_DATA) { try { REV_DATA = fetch('https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json').then(function (r) { return r.json(); }).catch(function () { return null; }); } catch (e) { REV_DATA = Promise.resolve(null); } } return REV_DATA; }
+  function revData() { if (!REV_DATA) { try { REV_DATA = window.__rsRecenze || fetch(RC_URL).then(function (r) { return r.json(); }).catch(function () { return null; }); } catch (e) { REV_DATA = Promise.resolve(null); } } return REV_DATA; }
   function revTile() {
     if (!document.body.classList.contains('type-category')) return;
     var pr = document.getElementById('products'); if (!pr || pr.querySelector('.rs-revtile')) return;
@@ -2323,7 +2301,7 @@
       var kind = /vysava/.test(location.pathname) && !/bazen/.test(location.pathname) ? /vysava/i : /sekac/.test(location.pathname) ? /sekač|sekac|zahrad/i : /bazén|bazen/.test(location.pathname) ? /bazén|bazen/i : null;
       if (kind) { var other = /vysava/.test(kind.source) ? /sekač|sekačk|zahrad|bazén/i : /vysavač/i; var K = L.filter(function (r) { return kind.test(r.text); }); var N = L.filter(function (r) { return !kind.test(r.text) && !other.test(r.text); }); L = K.concat(N); if (!L.length) return; }
       var show = function () { var r = L[i % L.length]; q.classList.remove('on'); setTimeout(function () { q.innerHTML = '„' + esc(r.text.trim()) + '“<b>— ' + esc(r.jmeno || 'zákazník') + '</b>'; q.classList.add('on'); }, 250); i++; };
-      show(); if (!t.dataset.rsT) t.dataset.rsT = setInterval(function () { if (!document.body.contains(t)) return; show(); }, 6000);
+      show(); if (!t.dataset.rsT) { var stridani = setInterval(function () { if (!document.body.contains(t)) { clearInterval(stridani); return; } show(); }, 6000); t.dataset.rsT = stridani; }
     });
   }
   /* 7. 11. (Michael): karty značek (Roborock / Ecovacs / Dreame) v popisu kategorie schovat pod rozbalovací roletku –
@@ -2427,10 +2405,11 @@
     if (inp) {
       inp.setAttribute('placeholder', 'Hledat: ' + HS_HINTS[0]);
       if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        var hi = 0, ch = 0, del = false;
+        var hi = 0, ch = 0, del = false, videt = true;
+        if (window.IntersectionObserver) new IntersectionObserver(function (z) { videt = z[z.length - 1].isIntersecting; }).observe(inp);
         (function tick() {
           var word = HS_HINTS[hi], wait = 70;
-          if (document.activeElement !== inp && !inp.value && inp.getClientRects().length) {
+          if (videt && document.activeElement !== inp && !inp.value) {
             if (!del) { ch++; if (ch >= word.length) { del = true; wait = 1800; } } else { ch -= 2; wait = 30; if (ch <= 0) { ch = 0; del = false; hi = (hi + 1) % HS_HINTS.length; wait = 400; } }
             inp.setAttribute('placeholder', 'Hledat: ' + word.slice(0, ch));
           } else wait = 600;
@@ -2827,8 +2806,8 @@
      tlačítko „Přečíst všechna hodnocení (N)“, statistiky widgetu recenzí. Zapisuje jen při změně (bez smyček observerů);
      Od 1. 11. večer všude přesné číslo bez „+“. Když recenze.json nejde načíst, nic se nemění (zůstane text ze šablony).
      Pravidlo: nikde jinde počet hodnocení nestahovat ani nepočítat (cat-modre-v1.js dřív parsoval /hodnoceni-obchodu/). */
-  var RC_URL = 'https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json', RC_PROM = null;
-  function rcData() { if (!RC_PROM) { try { RC_PROM = fetch(RC_URL).then(function (r) { return r.json(); }).catch(function () { return null; }); } catch (e) { RC_PROM = Promise.resolve(null); } } return RC_PROM; }
+  var RC_URL = 'https://raw.githubusercontent.com/Zirk0n/robotisekacky-widgety/main/data/recenze.json';
+  function rcData() { return revData(); }
   function rsReviewCount() {
     [].forEach.call(document.querySelectorAll('[id^="heurekaCount"]'), function (e) { if (!e.hasAttribute('data-rs-review-count')) e.setAttribute('data-rs-review-count', ''); });
     [].forEach.call(document.querySelectorAll('p strong'), function (s) { if (!s.hasAttribute('data-rs-review-count') && /^\s*\d{2,4}\s*$/.test(s.textContent) && s.parentElement && /hodnocení na Heurece/.test(s.parentElement.textContent)) s.setAttribute('data-rs-review-count', ''); });
@@ -3192,7 +3171,7 @@
     if (!d.rsOdst) { d.rsOdst = 1; window.addEventListener('hashchange', go); }
     go();
   }
-  function run() { css(); try { calmCheckout(); } catch (e) {} try { noSide(); } catch (e) {} try { blogAll(); } catch (e) {} try { megaPos(); } catch (e) {} try { buyBox(); } catch (e) {} try { svcPage(); } catch (e) {} [0, 900, 2500, 6000].forEach(function (t) { setTimeout(function () { try { relAvail(); } catch (e) {} }, t); }); try { vfTest(); } catch (e) {} try { tabsScroll(); } catch (e) {} try { stickyBuy(); } catch (e) {} try { galVideo(); } catch (e) {} try { predchozi(); } catch (e) {} [0, 1500, 4000].forEach(function (t) { setTimeout(function () { try { upcomingPrice(); } catch (e) {} }, t); }); try { rsReviewCount(); } catch (e) {} [700, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { rsReviewCount(); } catch (e) {} try { shopRatingTop(); } catch (e) {} try { cleanVariants(); } catch (e) {} try { svcHours(); } catch (e) {} try { svcRealizace(); } catch (e) {} try { reviewDates(); } catch (e) {} }, t); }); try { akceKampan(); } catch (e) {} try { perexFold(); } catch (e) {} setTimeout(function () { try { trustTile(); } catch (e) {} try { payBlock(); } catch (e) {} }, 0); [600, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { heuEnhance(); } catch (e) {} }, t); }); try { copyrightYears(); } catch (e) {} try { headSearch(); } catch (e) {} try { deEmoji(); } catch (e) {} try { listCount(); } catch (e) {} try { hpOrder(); } catch (e) {} try { noSidebar(); } catch (e) {} [1500, 4000].forEach(function (t) { setTimeout(function () { try { deEmoji(); } catch (e) {} try { splatkyInfo(); } catch (e) {} }, t); }); try { splatkyInfo(); } catch (e) {} try { compare(); } catch (e) {} topbar(); try { xmasBar(); } catch (e) {} try { cardPrices(); } catch (e) {} try { appTyp(); } catch (e) {} try { topImgs(); } catch (e) {} try { catNeeds(); } catch (e) {} try { catK(); } catch (e) {} try { page404(); } catch (e) {} try { zzBlock(); } catch (e) {} [0, 400, 900, 1600, 2600, 4200, 7000].forEach(function (t) { setTimeout(function () { try { zzDetail(); } catch (e) {} }, t); }); try { brandFold(); } catch (e) {} try { revTile(); } catch (e) {} try { reviewDates(); } catch (e) {} try { recentViewed(); } catch (e) {} try { cartPop(); } catch (e) {} [0, 800, 2200, 5000].forEach(function (t) { setTimeout(function () { try { michaelOpinion(); } catch (e) {} }, t); }); try { leadhubTeaser(); } catch (e) {} try { usps(); } catch (e) {} try { benefitCtx(); } catch (e) {} try { availColors(); } catch (e) {} try { [].forEach.call(document.querySelectorAll('img[src*="Sek%C3%A1%C4%8Dky"]'), function (im) { im.src = im.src.replace('Sek%C3%A1%C4%8Dky', 'Seka%C4%8Dky'); }); } catch (e) {} try { var ask = document.querySelector('.type-detail .link-icon.chat'); if (ask && !ask.classList.contains('rs-ask')) { ask.classList.add('rs-ask'); var sp = ask.querySelector('span'); if (sp) sp.innerHTML = '<span class="rs-ei" aria-hidden="true"><svg viewBox="0 0 24 24">' + NI.chat + '</svg></span>Poradit se s výběrem'; ask.title = 'Napište dotaz – odpoví vám Michael'; } } catch (e) {} sealRating(); megaMenu(); footer(); filtersOpen(); sliders(); try { filtersExtra(); } catch (e) {} try { filtersMobile(); } catch (e) {} try { paramTab(); } catch (e) {} try { jakTab(); } catch (e) {} try { homeBlocks(); } catch (e) {} try { faqSchema(); } catch (e) {} try { videoSchema(); } catch (e) {} try { orgSchema(); } catch (e) {} benefitCount(); topProducts(); soldOutLast(); try { cartRelated(); } catch (e) {} try { catBlocks(); } catch (e) {} try { checkoutNotes(); } catch (e) {} try { pageCss(); } catch (e) {} try { odstoupeni(); } catch (e) {} try { rswPlatba(); } catch (e) {} try { cartTrust(); } catch (e) {} try { splatkyKosik(); } catch (e) {} [0, 900, 2500].forEach(function (t) { setTimeout(function () { try { drobecky(); } catch (e) {} }, t); }); try { kosikLista(); } catch (e) {} try { udaje(); } catch (e) {} [0, 1500].forEach(function (t) { setTimeout(function () { try { if (document.querySelector('.site-msg.information')) listaCas('info'); } catch (e) {} }, t); }); try { payFold(); } catch (e) {} [800, 2500, 5000].forEach(function (t) { setTimeout(function () { try { payFold(); } catch (e) {} }, t); }); }
+  function run() { css(); try { calmCheckout(); } catch (e) {} try { noSide(); } catch (e) {} try { blogAll(); } catch (e) {} try { megaPos(); } catch (e) {} try { buyBox(); } catch (e) {} try { svcPage(); } catch (e) {} [0, 900, 2500, 6000].forEach(function (t) { setTimeout(function () { try { relAvail(); } catch (e) {} }, t); }); try { vfTest(); } catch (e) {} try { tabsScroll(); } catch (e) {} try { stickyBuy(); } catch (e) {} try { galVideo(); } catch (e) {} try { predchozi(); } catch (e) {} [0, 1500, 4000].forEach(function (t) { setTimeout(function () { try { upcomingPrice(); } catch (e) {} }, t); }); try { rsReviewCount(); } catch (e) {} [700, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { rsReviewCount(); } catch (e) {} try { shopRatingTop(); } catch (e) {} try { cleanVariants(); } catch (e) {} try { svcHours(); } catch (e) {} try { svcRealizace(); } catch (e) {} try { reviewDates(); } catch (e) {} }, t); }); try { akceKampan(); } catch (e) {} try { perexFold(); } catch (e) {} setTimeout(function () { try { trustTile(); } catch (e) {} try { payBlock(); } catch (e) {} }, 0); [600, 2000, 4500, 8000].forEach(function (t) { setTimeout(function () { try { heuEnhance(); } catch (e) {} }, t); }); try { copyrightYears(); } catch (e) {} try { headSearch(); } catch (e) {} try { deEmoji(); } catch (e) {} try { listCount(); } catch (e) {} try { hpOrder(); } catch (e) {} try { noSidebar(); } catch (e) {} [1500, 4000].forEach(function (t) { setTimeout(function () { try { deEmoji(); } catch (e) {} try { splatkyInfo(); } catch (e) {} }, t); }); try { splatkyInfo(); } catch (e) {} try { compare(); } catch (e) {} topbar(); try { cardPrices(); } catch (e) {} try { appTyp(); } catch (e) {} try { topImgs(); } catch (e) {} try { catNeeds(); } catch (e) {} try { catK(); } catch (e) {} try { page404(); } catch (e) {} try { zzBlock(); } catch (e) {} [0, 400, 900, 1600, 2600, 4200, 7000].forEach(function (t) { setTimeout(function () { try { zzDetail(); } catch (e) {} }, t); }); try { brandFold(); } catch (e) {} try { revTile(); } catch (e) {} try { reviewDates(); } catch (e) {} try { recentViewed(); } catch (e) {} try { cartPop(); } catch (e) {} [0, 800, 2200, 5000].forEach(function (t) { setTimeout(function () { try { michaelOpinion(); } catch (e) {} }, t); }); try { leadhubTeaser(); } catch (e) {} try { usps(); } catch (e) {} try { benefitCtx(); } catch (e) {} try { availColors(); } catch (e) {} try { [].forEach.call(document.querySelectorAll('img[src*="Sek%C3%A1%C4%8Dky"]'), function (im) { im.src = im.src.replace('Sek%C3%A1%C4%8Dky', 'Seka%C4%8Dky'); }); } catch (e) {} try { var ask = document.querySelector('.type-detail .link-icon.chat'); if (ask && !ask.classList.contains('rs-ask')) { ask.classList.add('rs-ask'); var sp = ask.querySelector('span'); if (sp) sp.innerHTML = '<span class="rs-ei" aria-hidden="true"><svg viewBox="0 0 24 24">' + NI.chat + '</svg></span>Poradit se s výběrem'; ask.title = 'Napište dotaz – odpoví vám Michael'; } } catch (e) {} sealRating(); megaMenu(); footer(); filtersOpen(); sliders(); try { filtersExtra(); } catch (e) {} try { filtersMobile(); } catch (e) {} try { paramTab(); } catch (e) {} try { jakTab(); } catch (e) {} try { homeBlocks(); } catch (e) {} try { faqSchema(); } catch (e) {} try { videoSchema(); } catch (e) {} try { orgSchema(); } catch (e) {} benefitCount(); topProducts(); soldOutLast(); try { cartRelated(); } catch (e) {} try { catBlocks(); } catch (e) {} try { checkoutNotes(); } catch (e) {} try { pageCss(); } catch (e) {} try { odstoupeni(); } catch (e) {} try { rswPlatba(); } catch (e) {} try { cartTrust(); } catch (e) {} try { splatkyKosik(); } catch (e) {} [0, 900, 2500].forEach(function (t) { setTimeout(function () { try { drobecky(); } catch (e) {} }, t); }); try { kosikLista(); } catch (e) {} try { udaje(); } catch (e) {} [0, 1500].forEach(function (t) { setTimeout(function () { try { if (document.querySelector('.site-msg.information')) listaCas('info'); } catch (e) {} }, t); }); try { payFold(); } catch (e) {} [800, 2500, 5000].forEach(function (t) { setTimeout(function () { try { payFold(); } catch (e) {} }, t); }); }
   window.addEventListener('load', function () { setTimeout(filtersOpen, 300); setTimeout(sealRating, 300); setTimeout(sealRating, 2500); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   /* Shoptet po AJAXu filtrů přepisuje obsah → znovu */

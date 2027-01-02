@@ -221,5 +221,5 @@
     if (++ptries < 75) setTimeout(waitPage, 200);
   }
   var isPage = location.pathname.indexOf('/hodnoceni-obchodu') === 0;
-  fetch(DATA, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.recenze && d.recenze.length >= 3) { data = d; if (isPage) waitPage(); wait(); } }).catch(function () {});
+  (window.__rsRecenze = fetch(DATA).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })).then(function (d) { if (d && d.recenze && d.recenze.length >= 3) { data = d; if (isPage) waitPage(); wait(); } }).catch(function () {});
 })();
